@@ -208,10 +208,10 @@
           pax: '5 位成人｜建議提前 2.5 小時抵達機場辦理登機'
         },
         transitCard: {
-          title: '機場進城交通建議（成田 T1 ➔ 上野）',
-          badge: '車程約 41 分鐘直達',
-          primary: '京成 Skyliner（全車對號座）：從成田 T1 直達京成上野站，每 20–40 分鐘一班，單程約 ¥2,580（HK$129），出站步行即達酒店。',
-          secondary: '7 人座接機專車：若 5 人大型行李較多，亦可提前預約點對點接機專車直達酒店門口。'
+          title: '機場進城交通（已預訂京成 Skyliner）',
+          badge: '已預訂・車程約 41 分鐘（3個站）',
+          primary: '已預訂京成 Skyliner 單程票（5位成人）：抵達成田 T1 後憑電子憑證 QR Code 兌換最近一班全車對號座車票，途經機場第2·3航廈、日暮里，第 3 站直達終點「京成上野站」，出站步行即達酒店。',
+          secondary: '乘車貼士：20:00 後部分班次會加停新鎌谷或青砥，因京成上野為終點站，坐到尾落車即可。'
         },
         hotelCard: {
           type: 'CHECK-IN 酒店入住資訊',
@@ -718,13 +718,14 @@
           pax: '5 位成人｜建議 07:00 前抵達機場辦理登機及行李託運'
         },
         packingTip: {
-          title: '易碎戰利品打包提醒（黑膠唱片 ＆ 手作陶瓷）',
-          note: '在鎌倉（うつわ祥見、寸松堂）與合羽橋道具街購入的手作陶瓷器皿及黑膠唱片，建議使用氣泡紙妥善包覆後放入隨身背包或登機箱手提上機；若需託運，務必置於硬殼行李箱衣物正中央緩衝防撞。'
+          title: '易碎戰利品打包提醒（手作陶瓷工藝品）',
+          note: '在鎌倉（うつわ祥見、寸松堂）與合羽橋道具街購入的手作陶瓷器皿，建議使用氣泡紙妥善包覆後放入隨身背包或登機箱手提上機；若需託運，務必置於硬殼行李箱衣物正中央緩衝防撞。'
         }
       }
     };
 
     const INITIAL_CHECKLIST = [
+      { id: 'c_sky', group: 'confirmed', text: '【已預約】Day 1 (12/16) 京成 Skyliner 單程票（成田 T1 ➔ 京成上野｜5位成人）', done: true },
       { id: 'c0', group: 'confirmed', text: '【已預約】Day 2 (12/17) 鎌倉王子大酒店（2間海景房｜15:00 Check-in / 12/18 11:00 Check-out）', done: true },
       { id: 'c1', group: 'confirmed', text: '【已預約】Day 3 (12/18) 東京國立博物館「歌川廣重特展」門票', done: true },
       { id: 'c2', group: 'confirmed', text: '【已預約】Day 4 (12/19) 11:30 Mo-Mo-Paradise 淺草雷門店（5位成人）', done: true },
@@ -964,7 +965,7 @@
 
     function loadState() {
       try {
-        const savedList = localStorage.getItem('tokyo_guide_2026_checklist_v4');
+        const savedList = localStorage.getItem('tokyo_guide_2026_checklist_v5');
         checklist = savedList ? JSON.parse(savedList) : JSON.parse(JSON.stringify(INITIAL_CHECKLIST));
         const savedRate = localStorage.getItem('tokyo_guide_2026_rate');
         if (savedRate && !isNaN(parseFloat(savedRate))) {
@@ -977,7 +978,7 @@
 
     function saveChecklist() {
       try {
-        localStorage.setItem('tokyo_guide_2026_checklist_v4', JSON.stringify(checklist));
+        localStorage.setItem('tokyo_guide_2026_checklist_v5', JSON.stringify(checklist));
       } catch (e) {}
     }
 
