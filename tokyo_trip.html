@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>東京</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
@@ -75,6 +77,31 @@
     }
     .ticket-divider::after {
       right: -25px;
+    }
+    /* Custom Leaflet Map Markers & Popups */
+    .leaflet-container {
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      z-index: 10;
+    }
+    .custom-pin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 11px;
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(28, 27, 25, 0.35);
+      border: 2px solid #FFFFFF;
+    }
+    .leaflet-popup-content-wrapper {
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    }
+    .leaflet-popup-content {
+      margin: 10px 12px;
+      font-size: 12px;
+      line-height: 1.4;
     }
   </style>
 </head>
@@ -193,6 +220,8 @@
           enName: 'hotel MONday Premium Ueno Okachimachi',
           jpName: 'hotel MONday Premium 上野御徒町',
           address: '東京都台東区台東3-41-7',
+          lat: 35.7061,
+          lng: 139.7766,
           website: 'https://hotel-monday.com/okachimachi/',
           rooms: '5 位成人・2 間客房（12/16 入住；12/17 晚移師鎌倉，12/18–12/20 續住上野）',
           note: '24 小時前台接待，預計約 21:00 辦理 Check-in；若航班延誤超過 24:00 抵達，酒店大門會上鎖，可使用門口對講機聯絡前台人員開門。'
@@ -206,6 +235,8 @@
             isFixed: false,
             badge: '距酒店步行／短程車約 10 分鐘・建議訂位',
             address: '東京都文京区湯島1-9-6',
+            lat: 35.7024,
+            lng: 139.7679,
             website: 'https://www.hotpepper.jp/strJ000104206/',
             price: '約 ¥3,500–¥5,000 / HK$175–HK$250',
             note: '主打「關西風」清雅鮮甜昆布柴魚高湯關東煮，必點整顆去皮番茄、厚切大根與手工竹輪麩，設有適合 5 人聚餐的桌位。'
@@ -218,6 +249,8 @@
             isFixed: false,
             badge: '銀座線至神田／三越前站・多樓層桌席',
             address: '東京都中央区日本橋室町4-3-11',
+            lat: 35.6897,
+            lng: 139.7712,
             website: 'https://gcnp700.gorp.jp/',
             price: '約 ¥3,000–¥4,500 / HK$150–HK$225',
             note: '百年江戶濃口醬油柴魚湯底，風味醇厚甘甜，收尾必點吸飽關東煮高湯的鎮店名物「とうめし（豆腐蓋飯）」。'
@@ -230,6 +263,8 @@
             isFixed: false,
             badge: '緊鄰酒店步行 3 分鐘・免預約',
             address: '東京都台東区上野5-27-5（御徒町高架下）',
+            lat: 35.7073,
+            lng: 139.7749,
             website: 'https://www.google.com/search?tbm=isch&q=%E5%BE%A1%E5%BE%92%E7%94%BA+%E9%B6%8F%E3%81%A0%E3%81%97%E3%81%8A%E3%81%A7%E3%82%93',
             price: '約 ¥2,500–¥4,000 / HK$125–HK$200',
             note: '濃郁乳白雞白湯關東煮配炭火燒鳥，若航班延誤超過 21:45 才到上野，下樓步行即達完全無時間壓力。'
@@ -241,6 +276,8 @@
             hours: '櫻花大道亮燈至約 22:00 ｜ 唐吉訶德 24 小時營業',
             isFixed: false,
             address: '東京都台東区上野公園',
+            lat: 35.7126,
+            lng: 139.7734,
             website: 'https://www.kensetsu.metro.tokyo.lg.jp/jimusho/toubuk/ueno',
             price: '免費觀賞',
             note: '餐後散步欣賞冬日夜櫻 LED 燈飾與阿美橫丁歲末燈火，順逛 24 小時唐吉訶德補貨日用品與宵夜甜品。'
@@ -261,6 +298,8 @@
           enName: 'Kamakura Prince Hotel',
           jpName: '鎌倉プリンスホテル',
           address: '神奈川県鎌倉市七里ガ浜東1-2-18',
+          lat: 35.3049,
+          lng: 139.5122,
           website: 'https://www.princehotels.co.jp/kamakura/',
           rooms: '已確認 2 間客房（12/17 1晚）：富士山和江之島景雙床房A ＋ 雙人房B 相模灣景',
           note: '15:00 起方可辦理 Check-in（抵鎌倉後可先寄放行李或午後順路入住）。酒店坐落七里濱高地，俯瞰相模灣、江之島與富士山絕景；翌晨（12/18）11:00 前須辦理 Check-out。'
@@ -274,6 +313,8 @@
             isFixed: false,
             badge: '古都參拜・小町通散步',
             address: '神奈川県鎌倉市雪ノ下2-1-31',
+            lat: 35.3260,
+            lng: 139.5564,
             website: 'https://www.hachimangu.or.jp/',
             price: '參拜免費｜街頭小吃約 ¥800–¥1,500 / HK$40–HK$75',
             note: '沿若宮大路段葛參道參拜鎌倉古都地標，並於小町通或御成通漫步品嚐現烤抹茶雪糕與鎌倉點心。'
@@ -286,6 +327,8 @@
             isFixed: false,
             badge: '1976年創立藝術工藝畫廊',
             address: '神奈川県鎌倉市雪ノ下2-12-11',
+            lat: 35.3235,
+            lng: 139.5546,
             website: 'https://gallery-okumura.jp/',
             price: '免費參觀',
             note: '位於鶴岡八幡宮參道旁，展售日本現代陶藝作品、日本畫與版畫，作品沉穩雅致。'
@@ -298,6 +341,8 @@
             isFixed: false,
             badge: '日本一線當代陶藝作家手作孤品',
             address: '神奈川県鎌倉市御成町5-28（Sasuke 本店：佐助1-18-20）',
+            lat: 35.3175,
+            lng: 139.5495,
             website: 'https://utsuwa-shoken.com/',
             price: '作家手作器皿約 ¥3,500–¥25,000+',
             note: '日本當代生活陶藝指標畫廊，代理數十位知名與新銳陶藝家手作孤品，專精粗陶、灰釉與隨使用產生肌理變化的器皿。'
@@ -310,6 +355,8 @@
             isFixed: false,
             badge: '1936年登錄有形文化財・「鎌倉彫」百年老店',
             address: '神奈川県鎌倉市笹目町5-1',
+            lat: 35.3142,
+            lng: 139.5446,
             website: 'https://www.trip-kamakura.com/facility/detail.php?id=178',
             price: '茶托／小皿約 ¥4,000 起',
             note: '由比濱通上的國家登錄有形文化財木造建築，專營日本遺產傳統漆器木雕工藝「鎌倉彫」，手作雕紋反覆髹漆打磨，極具收藏價值。'
@@ -322,6 +369,8 @@
             isFixed: false,
             badge: 'Day 2 午餐推薦・江之電長谷站步行 2 分鐘',
             address: '神奈川県鎌倉市長谷2-10-39',
+            lat: 35.3118,
+            lng: 139.5358,
             website: 'http://www.woof-curry.com/',
             price: '約 ¥1,500–¥2,500 / HK$75–HK$125',
             note: '逛完由比濱通工藝小店後，沿路散步或搭江之電 1 站至長谷享用午餐。以大量洋蔥與香料慢火熬煮的深色歐風咖哩濃郁醇厚，推薦搭配厚切炸豬排、漢堡排或燉牛肉。'
@@ -334,6 +383,8 @@
             isFixed: false,
             badge: '復古電車海岸線・《灌籃高手》平交道夕陽',
             address: '神奈川県鎌倉市腰越1-1-25',
+            lat: 35.3067,
+            lng: 139.5023,
             website: 'https://www.hasedera.jp/',
             price: '長谷寺 ¥400｜憑江之電一日券無限上下車',
             note: '長谷寺位於鎌倉市長谷3-11-2。午餐後先逛長谷寺或搭江之電至七里濱辦理 15:00 酒店 Check-in 放行李，再乘綠皮江之電前往鎌倉高校前平交道欣賞夕陽海景與富士山剪影。'
@@ -346,6 +397,8 @@
             isFixed: false,
             badge: '⚠️ 12/17為週四・出發前請先確認 IG 營業公告',
             address: '神奈川県藤沢市江の島1-4-6',
+            lat: 35.3005,
+            lng: 139.4815,
             website: 'https://www.instagram.com/enoshima_fuka/',
             price: '日常和食器約 ¥1,500–¥8,000',
             note: '隱身於江之島弁財天仲見世通鳥居旁小巷內的獨立陶器選物店，精選日本各地日常手工和食器與海景意象杯皿。因店家平日 16:00 打烊且週二、四多為定休，若當天有臨時營業建議於 16:00 前先上島造訪。'
@@ -358,6 +411,8 @@
             isFixed: false,
             badge: '關東三大冬季燈飾・藍紫色水晶光海',
             address: '神奈川県藤沢市江の島2-3-28',
+            lat: 35.2996,
+            lng: 139.4785,
             website: 'https://www.google.com/search?tbm=isch&q=%E6%B1%9F%E3%81%AE%E5%B3%B6+%E6%B9%98%E5%8D%97%E3%81%AE%E5%AE%9D%E7%9F%B3',
             price: '約 ¥500–¥1,300 / HK$25–HK$65（植物園＋燈塔）',
             note: '建議善用戶外付費手扶梯 Escar 省力登頂，置身 Samuel Cocking 植物園與 Sea Candle 展望燈塔的璀璨光海。賞燈後下山即可在江之島享用炭烤海鮮晚餐，再搭江之電回七里濱酒店。'
@@ -370,6 +425,8 @@
             isFixed: false,
             badge: 'Day 2 晚餐推薦・炭烤海鮮爐端燒與湘南吻仔魚',
             address: '神奈川県藤沢市江の島1-5-5',
+            lat: 35.3012,
+            lng: 139.4819,
             website: 'https://www.google.com/search?tbm=isch&q=%E3%81%97%E3%82%89%E3%81%99%E3%83%88%E6%B5%B7%E9%AE%AE%E7%82%89%E7%AB%AF%E5%B1%85%E9%85%92%E5%B1%8B+%E3%81%AF%E3%81%BE%E3%81%95%E3%81%8D%E6%9D%91+%E6%B1%9F%E3%83%8E%E5%B3%B6%E5%BA%97',
             price: '約 ¥3,500–¥5,000 / HK$175–HK$250',
             note: '位於江之島弁天橋上島後步行 2 分鐘，主打相模灣現撈海鮮爐端燒（炭烤海螺、烤大蝦、地魚刺身）與湘南名物吻仔魚釜飯，5 人聚餐氣氛熱鬧且營業至 22:00，看完點燈用餐從容不趕時間。'
@@ -390,6 +447,8 @@
           enName: 'Kamakura Prince Hotel → Ueno',
           jpName: '鎌倉プリンスホテル',
           address: '神奈川県鎌倉市七里ガ浜東1-2-18',
+          lat: 35.3049,
+          lng: 139.5122,
           website: 'https://www.princehotels.co.jp/kamakura/',
           rooms: '2 間客房於 11:00 前完成退房（退房後由七里ヶ浜駅搭江之電至鎌倉轉 JR 直達上野）',
           note: '若想趕 11:30 第一輪豬排山家，建議約 10:00 退房出發；若享受海景早餐至 11:00 準時 Check-out，約 12:15 抵上野寄存行李後直接吃午市（15:00 截單）亦十分從容。'
@@ -403,6 +462,8 @@
             isFixed: false,
             badge: '抵上野放低行李後享用・15:00 午市截單',
             address: '東京都台東区上野4-5-1',
+            lat: 35.7089,
+            lng: 139.7744,
             website: 'https://www.google.com/search?tbm=isch&q=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%E5%B1%B1%E5%AE%B6+%E4%B8%8A%E9%87%8E%E5%BA%97',
             price: '厚切炸豬排定食約 ¥1,000–¥1,500 / HK$50–HK$75',
             note: '高性價比現炸厚切日式炸豬排定食，外酥內嫩、份量十足，12:30 後避開上班族午休尖峰排隊更快入座。'
@@ -416,6 +477,8 @@
             isBookedExhibition: true,
             badge: '已預訂展覽・歌川廣重浮世繪特展',
             address: '東京都台東区上野公園13-9',
+            lat: 35.7188,
+            lng: 139.7765,
             website: 'https://www.tnm.jp/',
             price: '特展門票約 ¥2,100 / HK$105',
             note: '鑑賞「歌川廣重：江戶日本的新視角」木版畫原作，憑同日門票亦可順覽本館日本茶道名陶與東洋館古陶瓷珍藏。'
@@ -428,6 +491,8 @@
             isFixed: false,
             badge: '勒·柯比意世界遺產建築・羅丹《沉思者》',
             address: '東京都台東区上野公園7-7',
+            lat: 35.7154,
+            lng: 139.7758,
             website: 'https://www.nmwa.go.jp/',
             price: '常設展約 ¥500 / HK$25',
             note: '距東博步行 5 分鐘，欣賞現代主義建築大師勒·柯比意設計的世界遺產主館、前庭羅丹《沉思者》《地獄之門》青銅雕塑及常設西洋名畫。'
@@ -440,6 +505,8 @@
             isFixed: false,
             badge: '1916年大正百年町家老屋咖啡',
             address: '東京都台東区谷中6-1-29',
+            lat: 35.7224,
+            lng: 139.7706,
             website: 'https://www.instagram.com/kayabacoffee/',
             price: '約 ¥900–¥1,500 / HK$45–HK$75',
             note: '從上野公園西北側步行進入谷中銀座老街圈，造訪保留昭和招牌與木造建築美學的百年町家咖啡館，必點招牌「俄羅斯咖啡」與厚切雞蛋三明治。'
@@ -452,6 +519,8 @@
             isFixed: false,
             badge: '務必 16:00 前抵達・日本手作陶瓷採買',
             address: '東京都台東区松が谷3-18-2 一帶（田窯：西浅草1-4-3）',
+            lat: 35.7118,
+            lng: 139.7891,
             website: 'https://www.dengama.jp/',
             price: '視個人器皿採購預算',
             note: '重點逛和風陶器專賣店「田窯」與「風和里」，選購美濃燒、有田燒、九谷燒手作茶碗與清酒杯（結帳可請店員免費加包防撞氣泡紙）。'
@@ -464,6 +533,8 @@
             isFixed: false,
             badge: '無線電會館・MANDARAKE COMPLEX',
             address: '東京都千代田区外神田1-15-16',
+            lat: 35.6980,
+            lng: 139.7719,
             website: 'https://www.akihabara-radiokaikan.co.jp/',
             price: '免費入場',
             note: '道具街打烊後搭銀座線兩站至秋葉原，巡禮 10 層樓無線電會館模型手辦與 8 層樓 MANDARAKE 絕版懷舊動漫收藏。'
@@ -476,6 +547,8 @@
             isFixed: false,
             badge: 'Day 3 晚餐推薦・秋葉原 UDX 3F 新開幕分店',
             address: '東京都千代田区外神田4-14-1 秋葉原UDX 3F',
+            lat: 35.7005,
+            lng: 139.7725,
             website: 'https://roastbeef-ohno.com/',
             price: '和牛丼定食約 ¥1,600–¥2,500 / HK$80–HK$125',
             note: '商場空間寬敞適合 5 人聚餐。主打 7 小時低溫慢煮 A4+ 日本國產黑毛和牛丼，搭配生蛋黃、濃郁奶油起司醬與免費高湯茶泡飯三吃。'
@@ -498,6 +571,8 @@
             isFixed: false,
             badge: '歲末最終日市集・仲見世通街頭小吃',
             address: '東京都台東区浅草2-3-1',
+            lat: 35.7148,
+            lng: 139.7967,
             website: 'https://www.senso-ji.jp/',
             price: '免費入場｜小吃約 ¥1,300 / HK$66',
             note: '把握 12/19 最後一天江戶歲末開運市集，觀賞歌舞伎立體羽子板與拍手祈福儀式；順吃花月堂菠蘿麵包、淺草メンチ炸肉餅與壽々喜園濃抹茶冰。'
@@ -510,6 +585,8 @@
             isFixed: true,
             badge: '已確認預約 11:30（5位成人）',
             address: '東京都台東区雷門2-16-9 Hulic & New 雷門 4F',
+            lat: 35.7107,
+            lng: 139.7964,
             website: 'https://mo-mo-paradise.com/pages/shop-list/asakusa',
             price: '約 ¥3,500–¥4,800 / HK$175–HK$240',
             note: '位於雷門正對面，任食嚴選國產牛／和牛壽喜燒、時蔬與烏龍麵，5 人同桌舒適寬敞，準時入座免排隊。'
@@ -522,6 +599,8 @@
             isFixed: false,
             badge: '日式松樹盆栽極簡空間',
             address: '東京都中央区銀座2-16-3',
+            lat: 35.6716,
+            lng: 139.7702,
             website: 'https://ginza-bongen.jp/',
             price: '約 ¥800–¥1,500 / HK$40–HK$75',
             note: '純白原木空間中央擺放蒼勁日本松樹盆栽，將茶道美學融入精品咖啡，推薦濃厚「盆栽拿鐵」與宇治抹茶拿鐵。'
@@ -534,6 +613,8 @@
             isFixed: false,
             badge: '聞香挑選稀有莊園淺焙手沖',
             address: '東京都中央区銀座4-14-8 VORT銀座イーストIII 1F',
+            lat: 35.6693,
+            lng: 139.7689,
             website: 'https://glitchcoffee.com/',
             price: '約 ¥900–¥1,600 / HK$45–HK$80',
             note: '距東銀座站與花山烏冬步行僅數分鐘，吧台陳列數十款稀有莊園豆供逐一聞香挑選，咖啡師一對一解說花果風味。'
@@ -546,6 +627,8 @@
             isFixed: false,
             badge: '建議 14:15 前排隊・招牌「鬼ひも川」寬烏冬',
             address: '東京都中央区銀座3-14-13',
+            lat: 35.6701,
+            lng: 139.7695,
             website: 'https://www.hanayamaudon.co.jp/ginza/',
             price: '約 ¥1,500–¥2,200 / HK$75–HK$110',
             note: '品嚐寬度達 5 公分的招牌超寬扁冷／熱烏冬，滑溜彈牙。建議單點烏冬保留胃口迎接晚上壽司大餐。'
@@ -559,6 +642,8 @@
             isBookedExhibition: true,
             badge: '已預訂展覽・4F NTT ICC 18:00 閉館務必先看',
             address: '東京都新宿区西新宿3-20-2 Tokyo Opera City Tower 4F & 3F',
+            lat: 35.6831,
+            lng: 139.6869,
             website: 'https://www.ntticc.or.jp/',
             price: 'NTT ICC 約 ¥800（HK$40）｜ Opera City 約 ¥1,400（HK$70）',
             note: '銀座搭丸之內線轉京王新線直達初台站（約 25 分）。兩展同棟，請先上 4F 看新媒體藝術展，再下 3F 逛空間藝術特展。'
@@ -571,6 +656,8 @@
             isFixed: false,
             badge: 'Baccarat 巨型水晶吊燈・歐風聖誕燈飾',
             address: '東京都渋谷区恵比寿4-20',
+            lat: 35.6425,
+            lng: 139.7133,
             website: 'https://gardenplace.jp/',
             price: '免費觀賞',
             note: '初台搭京王新線至新宿轉 JR 山手線直達惠比壽站（約 20 分），欣賞世界最大級 Baccarat 巴卡拉水晶吊燈與聖誕廣場燈飾。'
@@ -583,6 +670,8 @@
             isFixed: true,
             badge: '已確認預約 20:30（5位成人）',
             address: '東京都渋谷区恵比寿1-6-3 ゼネラル恵比寿イースト 1F',
+            lat: 35.6476,
+            lng: 139.7113,
             website: 'https://sushi-yoshikawa.jp/ebisu/',
             price: '約 ¥8,000–¥12,000 / HK$400–HK$600',
             note: '距惠比壽站步行約 3 分鐘，享用創意江戶前壽司與招牌豪華海鮮卷物晚餐，為東京之旅畫下完美句點。'
@@ -602,6 +691,8 @@
           enName: 'hotel MONday Premium Ueno Okachimachi',
           jpName: 'hotel MONday Premium 上野御徒町',
           address: '東京都台東区台東3-41-7',
+          lat: 35.7061,
+          lng: 139.7766,
           website: 'https://hotel-monday.com/okachimachi/',
           rooms: '5 位成人・2 間客房（請確認無遺留護照、充電器與退稅單）',
           note: '酒店提供 24 小時前台服務，清晨 05:45 可隨時辦理快速退房手續。建議前一晚先整理好行李並結清任何房內額外消費。'
@@ -650,6 +741,226 @@
     let currentFilter = '全部';
     let exchangeRate = 0.05; // 100 JPY = 5.0 HKD
     let checklist = [];
+    let activeMap = null;
+    let mapMarkers = [];
+    let isMapExpanded = false;
+
+    // Haversine Distance Helper (returns km)
+    function calcDistanceKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    function formatDistanceAndTime(km) {
+      const roadKm = km * 1.25; // Approximate actual walking/road distance
+      if (roadKm < 1.0) {
+        const meters = Math.max(80, Math.round(roadKm * 1000 / 10) * 10);
+        const walkMins = Math.max(2, Math.round(meters / 75));
+        return `約 ${meters}m（步行約 ${walkMins} 分）`;
+      } else if (roadKm < 3.5) {
+        const walkMins = Math.round(roadKm * 14);
+        return `約 ${roadKm.toFixed(1)} km（步行約 ${walkMins} 分／短程車）`;
+      } else {
+        const trainMins = Math.max(8, Math.round(roadKm * 1.8));
+        return `約 ${roadKm.toFixed(1)} km（電車／車程約 ${trainMins} 分）`;
+      }
+    }
+
+    // Build ordered points for a given day's map
+    function getDayMapPoints(dayKey) {
+      const data = ITINERARY[dayKey];
+      if (!data) return [];
+      const points = [];
+
+      if (dayKey === 'day1') {
+        points.push({ label: '機', name: '成田國際機場 T1 (NRT)', lat: 35.7647, lng: 140.3864, type: 'airport', note: '19:25 抵達，乘 Skyliner 約 41 分鐘進城' });
+        if (data.hotelCard && data.hotelCard.lat) {
+          points.push({ label: '宿', name: data.hotelCard.name, lat: data.hotelCard.lat, lng: data.hotelCard.lng, type: 'hotel', note: data.hotelCard.address });
+        }
+        (data.items || []).forEach((it, idx) => {
+          if (it.lat && it.lng) {
+            points.push({ label: String(idx + 1), name: it.name, lat: it.lat, lng: it.lng, type: 'spot', note: it.hours });
+          }
+        });
+      } else if (dayKey === 'day2') {
+        (data.items || []).forEach((it, idx) => {
+          if (it.lat && it.lng) {
+            points.push({ label: String(idx + 1), name: it.name, lat: it.lat, lng: it.lng, type: 'spot', note: it.hours });
+          }
+        });
+        if (data.hotelCard && data.hotelCard.lat) {
+          points.push({ label: '宿', name: data.hotelCard.name + '（今晚入住）', lat: data.hotelCard.lat, lng: data.hotelCard.lng, type: 'hotel', note: '七里濱高地海景酒店（15:00 起入住）' });
+        }
+      } else if (dayKey === 'day3') {
+        if (data.hotelCard && data.hotelCard.lat) {
+          points.push({ label: '退', name: '鎌倉王子大酒店（11:00 前退房）', lat: data.hotelCard.lat, lng: data.hotelCard.lng, type: 'hotel', note: '搭江之電轉 JR 上野東京線約 60 分鐘返上野' });
+        }
+        (data.items || []).forEach((it, idx) => {
+          if (it.lat && it.lng) {
+            points.push({ label: String(idx + 1), name: it.name, lat: it.lat, lng: it.lng, type: 'spot', note: it.hours });
+          }
+        });
+      } else if (dayKey === 'day4') {
+        (data.items || []).forEach((it, idx) => {
+          if (it.lat && it.lng) {
+            points.push({ label: String(idx + 1), name: it.name, lat: it.lat, lng: it.lng, type: 'spot', note: it.hours });
+          }
+        });
+      } else if (dayKey === 'day5') {
+        if (data.hotelCard && data.hotelCard.lat) {
+          points.push({ label: '退', name: data.hotelCard.name, lat: data.hotelCard.lat, lng: data.hotelCard.lng, type: 'hotel', note: '建議 05:45 退房、06:00 出發' });
+        }
+        points.push({ label: '機', name: '成田國際機場 T1 (NRT)', lat: 35.7647, lng: 140.3864, type: 'airport', note: '09:05 HX607 起飛返港（約 60 km）' });
+      }
+      return points;
+    }
+
+    function toggleMapSize() {
+      isMapExpanded = !isMapExpanded;
+      renderMain();
+    }
+
+    function focusMapPin(index) {
+      if (!activeMap || !mapMarkers[index]) return;
+      const m = mapMarkers[index];
+      const latLng = m.getLatLng();
+      activeMap.setView(latLng, Math.max(activeMap.getZoom(), 15), { animate: true });
+      m.openPopup();
+    }
+
+    function renderDayMapSection(dayKey) {
+      const points = getDayMapPoints(dayKey);
+      if (!points.length) return '';
+
+      // Calculate consecutive segments
+      const segments = [];
+      for (let i = 0; i < points.length - 1; i++) {
+        const p1 = points[i];
+        const p2 = points[i + 1];
+        const km = calcDistanceKm(p1.lat, p1.lng, p2.lat, p2.lng);
+        segments.push({
+          fromIdx: i,
+          toIdx: i + 1,
+          fromLabel: p1.label,
+          toLabel: p2.label,
+          fromName: p1.name.split('（')[0],
+          toName: p2.name.split('（')[0],
+          distText: formatDistanceAndTime(km)
+        });
+      }
+
+      return `
+        <section class="bg-cardbg rounded-2xl border border-hairline shadow-sm overflow-hidden">
+          <div class="px-4 py-3 border-b border-hairline flex items-center justify-between gap-2 bg-sand/40">
+            <div>
+              <span class="text-[10px] font-bold tracking-wider text-celadon uppercase">INTERACTIVE ROUTE MAP</span>
+              <h3 class="font-serif text-sm font-bold text-ink">🗺️ 當日景點位置圖 ＆ 各站距離一覽</h3>
+            </div>
+            <button onclick="toggleMapSize()" class="shrink-0 px-2.5 py-1 rounded-lg bg-cardbg border border-hairline text-[11px] font-semibold text-ink hover:bg-sand transition-colors">
+              ${isMapExpanded ? '縮小地圖' : '放大地圖'}
+            </button>
+          </div>
+
+          <!-- Interactive Map Canvas -->
+          <div id="dayLeafletMap" style="height: ${isMapExpanded ? '380px' : '240px'}; width: 100%;" class="bg-sand"></div>
+
+          <!-- Quick Pin Selector Pills -->
+          <div class="px-3 pt-2.5 pb-1.5 flex overflow-x-auto no-scrollbar gap-1.5 border-t border-hairline/70">
+            ${points.map((pt, i) => `
+              <button onclick="focusMapPin(${i})" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-washi hover:bg-sand border border-hairline text-ink transition-colors">
+                <span class="w-4 h-4 rounded-full inline-flex items-center justify-center text-[10px] font-bold text-white ${pt.type === 'hotel' ? 'bg-celadon' : (pt.type === 'airport' ? 'bg-ink' : 'bg-persimmon')}">${pt.label}</span>
+                <span class="max-w-[110px] truncate">${pt.name.split('（')[0]}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Point-to-Point Distance Breakdown -->
+          <div class="px-4 py-2.5 bg-washi/60 border-t border-hairline/70 space-y-1.5">
+            <p class="text-[11px] font-bold text-muted">📏 點對點大約距離與移動時間（點擊站點可定位）：</p>
+            <div class="space-y-1 max-h-36 overflow-y-auto pr-1">
+              ${segments.map(seg => `
+                <div onclick="focusMapPin(${seg.toIdx})" class="flex items-center justify-between gap-2 text-[11px] py-1 px-2 rounded-lg hover:bg-sand/80 cursor-pointer transition-colors">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="font-bold text-persimmon shrink-0">${seg.fromLabel}→${seg.toLabel}</span>
+                    <span class="text-ink truncate">${seg.fromName} ➔ ${seg.toName}</span>
+                  </div>
+                  <span class="shrink-0 font-semibold text-celadon bg-celadon/10 px-2 py-0.5 rounded">${seg.distText}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function initDayLeafletMap(dayKey) {
+      if (activeMap) {
+        activeMap.remove();
+        activeMap = null;
+      }
+      mapMarkers = [];
+      const container = document.getElementById('dayLeafletMap');
+      if (!container || typeof L === 'undefined') return;
+
+      const points = getDayMapPoints(dayKey);
+      if (!points.length) return;
+
+      activeMap = L.map('dayLeafletMap', {
+        zoomControl: true,
+        scrollWheelZoom: false
+      });
+
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; OpenStreetMap &copy; CARTO',
+        subdomains: 'abcd',
+        maxZoom: 19
+      }).addTo(activeMap);
+
+      const latLngs = [];
+
+      points.forEach((pt, idx) => {
+        const bgColor = pt.type === 'hotel' ? '#4A6B5D' : (pt.type === 'airport' ? '#1C1B19' : '#C84B31');
+        const icon = L.divIcon({
+          className: '',
+          html: `<div class="custom-pin" style="background-color:${bgColor}; width:26px; height:26px;">${pt.label}</div>`,
+          iconSize: [26, 26],
+          iconAnchor: [13, 13],
+          popupAnchor: [0, -14]
+        });
+
+        const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pt.name)}`;
+        const marker = L.marker([pt.lat, pt.lng], { icon })
+          .addTo(activeMap)
+          .bindPopup(`
+            <div style="min-width:160px;">
+              <div style="font-weight:700; color:#1C1B19; margin-bottom:2px;">${pt.label}. ${pt.name}</div>
+              <div style="color:#68635E; font-size:11px; margin-bottom:6px;">${pt.note || ''}</div>
+              <a href="${mapsHref}" target="_blank" rel="noopener" style="color:#C84B31; font-weight:700; text-decoration:underline; font-size:11px;">開啟 Google Maps 導航 →</a>
+            </div>
+          `);
+
+        mapMarkers.push(marker);
+        latLngs.push([pt.lat, pt.lng]);
+      });
+
+      if (latLngs.length > 1) {
+        L.polyline(latLngs, {
+          color: '#C84B31',
+          weight: 2.5,
+          opacity: 0.75,
+          dashArray: '6, 6'
+        }).addTo(activeMap);
+      }
+
+      const bounds = L.latLngBounds(latLngs);
+      activeMap.fitBounds(bounds, { padding: [32, 32], maxZoom: 15 });
+    }
 
     function loadState() {
       try {
@@ -965,6 +1276,9 @@
             <p class="text-xs text-muted mt-2 leading-relaxed">${data.subtitle}</p>
           </div>
 
+          <!-- Interactive Route Map & Distances -->
+          ${renderDayMapSection(dayKey)}
+
           <!-- Day 1 Order: Outbound Flight -> Airport Transit -> Hotel Check-in -> Evening Oden -->
           ${dayKey === 'day1' ? `
             ${renderBoardingPass(data.flight)}
@@ -1152,9 +1466,14 @@
     function renderMain() {
       const main = document.getElementById('mainContent');
       if (currentTab === 'budget') {
+        if (activeMap) {
+          activeMap.remove();
+          activeMap = null;
+        }
         main.innerHTML = renderBudgetPage();
       } else {
         main.innerHTML = renderDayPage(currentTab);
+        setTimeout(() => initDayLeafletMap(currentTab), 30);
       }
     }
 
