@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>東京手帳｜2026.12.16–12.20</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            washi: '#FAF8F5',
+            cardbg: '#FFFFFF',
+            ink: '#1C1B19',
+            muted: '#68635E',
+            persimmon: '#C84B31',
+            celadon: '#4A6B5D',
+            hairline: '#E6E1D8',
+            sand: '#F2EFE9'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #EDEAE4;
+      color: #1C1B19;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .app-shell {
+      background-color: #FAF8F5;
+      min-height: 100vh;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .fade-in {
+      animation: fadeIn 0.24s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Boarding pass ticket perforation notches */
+    .ticket-divider {
+      position: relative;
+      border-top: 1.5px dashed #D6CFC4;
+    }
+    .ticket-divider::before,
+    .ticket-divider::after {
+      content: '';
+      position: absolute;
+      top: -8px;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background-color: #FAF8F5;
+      border: 1px solid #E6E1D8;
+    }
+    .ticket-divider::before {
+      left: -25px;
+    }
+    .ticket-divider::after {
+      right: -25px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-persimmon/20 selection:text-ink">
+
+  <!-- Mobile-First App Container -->
+  <div class="app-shell max-w-md mx-auto shadow-xl border-x border-hairline flex flex-col relative">
+
+    <!-- Sticky Top Header & 6-Tab Navigation -->
+    <header class="sticky top-0 z-30 bg-washi/95 backdrop-blur-md border-b border-hairline">
+      <div class="px-4 pt-3.5 pb-2 flex items-center justify-between">
+        <div>
+          <p class="text-[10px] tracking-[0.18em] text-persimmon font-bold uppercase">TOKYO ART, CERAMICS &amp; DINING</p>
+          <h1 class="font-serif text-[17px] font-bold text-ink tracking-tight leading-snug">東京手帳</h1>
+        </div>
+        <div class="text-right shrink-0">
+          <span class="inline-block px-2.5 py-0.5 text-[11px] font-semibold rounded-full bg-sand text-ink border border-hairline">12/16 – 12/20</span>
+          <p class="text-[10px] text-muted mt-0.5">5 Adults・2 Rooms</p>
+        </div>
+      </div>
+
+      <!-- 6 Horizontal Scrollable Tabs -->
+      <nav id="topTabs" class="flex overflow-x-auto no-scrollbar px-3 pb-2.5 gap-1.5" aria-label="Itinerary Tabs">
+        <!-- Rendered by JS -->
+      </nav>
+    </header>
+
+    <!-- Main Standalone Page Content -->
+    <main id="mainContent" class="flex-1 px-4 pt-4 pb-24 fade-in">
+      <!-- Injected dynamically per single-day tab -->
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-ink text-washi text-xs px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+      已複製地址！
+    </div>
+
+    <!-- Bottom Quick Access Bar -->
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-cardbg/95 backdrop-blur-md border-t border-hairline px-1 py-1.5 grid grid-cols-6 text-center">
+      <button onclick="switchTab('day1')" id="bnav-day1" class="flex flex-col items-center justify-center py-1 rounded-lg transition-colors text-muted">
+        <span class="text-[10px] font-bold">Day 1</span>
+        <span class="text-[10px]">抵步</span>
+      </button>
+      <button onclick="switchTab('day2')" id="bnav-day2" class="flex flex-col items-center justify-center py-1 rounded-lg transition-colors text-muted">
+        <span class="text-[10px] font-bold">Day 2</span>
+        <span class="text-[10px]">鎌倉</span>
+      </button>
+      <button onclick="switchTab('day3')" id="bnav-day3" class="flex flex-col items-center justify-center py-1 rounded-lg transition-colors text-muted">
+        <span class="text-[10px] font-bold">Day 3</span>
+        <span class="text-[10px]">上野</span>
+      </button>
+      <button onclick="switchTab('day4')" id="bnav-day4" class="flex flex-col items-center justify-center py-1 rounded-lg transition-colors text-muted">
+        <span class="text-[10px] font-bold">Day 4</span>
+        <span class="text-[10px]">初台</span>
+      </button>
+      <button onclick="switchTab('day5')" id="bnav-day5" class="flex flex-col items-center justify-center py-1 rounded-lg transition-colors text-muted">
+        <span class="text-[10px] font-bold">Day 5</span>
+        <span class="text-[10px]">返程</span>
+      </button>
+      <button onclick="switchTab('budget')" id="bnav-budget" class="flex flex-col items-center justify-center py-1 rounded-lg transition-colors text-muted">
+        <span class="text-[10px] font-bold">Budget</span>
+        <span class="text-[10px]">清單</span>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    // 6 Core Navigation Tabs
+    const TABS = [
+      { id: 'day1', label: 'Day 1 · 抵步' },
+      { id: 'day2', label: 'Day 2 · 鎌倉' },
+      { id: 'day3', label: 'Day 3 · 上野' },
+      { id: 'day4', label: 'Day 4 · 銀座初台' },
+      { id: 'day5', label: 'Day 5 · 返程' },
+      { id: 'budget', label: 'Budget & 清單' }
+    ];
+
+    // Day-specific Filter Categories
+    const DAY_FILTERS = {
+      day2: ['全部', '陶藝與工藝', '美食', '景點與點燈'],
+      day3: ['全部', '美術館', '陶瓷與老街', '咖啡與美食'],
+      day4: ['全部', '展覽與點燈', '精品咖啡', '預約與美食']
+    };
+
+    // Itinerary Data Store (Opening hours focused, fixed times only for flights & confirmed restaurant bookings)
+    const ITINERARY = {
+      day1: {
+        dayNum: 'DAY 1',
+        date: '2026年12月16日（週三）',
+        title: '抵步東京・酒店 Check-in・深夜關東煮',
+        subtitle: '下午飛抵成田 T1，乘京成 Skyliner 41 分鐘直達上野入住，晚間享用暖胃關東煮並漫步櫻花大道冬夜燈飾。',
+        flight: {
+          direction: '去程航班｜OUTBOUND FLIGHT',
+          airline: '香港航空 Hong Kong Airlines',
+          flightNo: 'HX610',
+          date: '2026年12月16日（週三）',
+          depTime: '14:15',
+          depCode: 'HKG',
+          depTerminal: '香港國際機場 T2',
+          arrTime: '19:25',
+          arrCode: 'NRT',
+          arrTerminal: '東京成田國際機場 T1',
+          duration: '直飛約 4 小時 10 分鐘',
+          pax: '5 位成人｜建議提前 2.5 小時抵達機場辦理登機'
+        },
+        transitCard: {
+          title: '機場進城交通建議（成田 T1 ➔ 上野）',
+          badge: '車程約 41 分鐘直達',
+          primary: '京成 Skyliner（全車對號座）：從成田 T1 直達京成上野站，每 20–40 分鐘一班，單程約 ¥2,580（HK$129），出站步行即達酒店。',
+          secondary: '7 人座接機專車：若 5 人大型行李較多，亦可提前預約點對點接機專車直達酒店門口。'
+        },
+        hotelCard: {
+          type: 'CHECK-IN 酒店入住資訊',
+          timeBadge: '標準入住 15:00 起（預計約 21:00 抵達）',
+          name: '上野御徒町曼迪高級酒店',
+          enName: 'hotel MONday Premium Ueno Okachimachi',
+          jpName: 'hotel MONday Premium 上野御徒町',
+          address: '東京都台東区台東3-41-7',
+          website: 'https://hotel-monday.com/okachimachi/',
+          rooms: '5 位成人・2 間客房（連住 4 晚至 12/20）',
+          note: '24 小時前台接待，預計約 21:00 辦理 Check-in；若航班延誤超過 24:00 抵達，酒店大門會上鎖，可使用門口對講機聯絡前台人員開門。'
+        },
+        items: [
+          {
+            name: '湯島 おでん こなから 本店',
+            jpName: '湯島 おでん こなから 本店',
+            category: '關東煮首選',
+            hours: '營業時間 18:00 – 22:30（L.O. 22:00）',
+            isFixed: false,
+            badge: '距酒店步行／短程車約 10 分鐘・建議訂位',
+            address: '東京都文京区湯島1-9-6',
+            website: 'https://www.hotpepper.jp/strJ000104206/',
+            price: '約 ¥3,500–¥5,000 / HK$175–HK$250',
+            note: '主打「關西風」清雅鮮甜昆布柴魚高湯關東煮，必點整顆去皮番茄、厚切大根與手工竹輪麩，設有適合 5 人聚餐的桌位。'
+          },
+          {
+            name: '神田 お多幸',
+            jpName: '神田 お多幸',
+            category: '百年江戶名店',
+            hours: '營業時間 16:30 – 23:00（L.O. 22:30）',
+            isFixed: false,
+            badge: '銀座線至神田／三越前站・多樓層桌席',
+            address: '東京都中央区日本橋室町4-3-11',
+            website: 'https://gcnp700.gorp.jp/',
+            price: '約 ¥3,000–¥4,500 / HK$150–HK$225',
+            note: '百年江戶濃口醬油柴魚湯底，風味醇厚甘甜，收尾必點吸飽關東煮高湯的鎮店名物「とうめし（豆腐蓋飯）」。'
+          },
+          {
+            name: '御徒町 鶏だしおでん居酒屋',
+            jpName: '御徒町 鶏だしおでん',
+            category: '深夜彈性備案',
+            hours: '營業時間 17:00 – 24:00',
+            isFixed: false,
+            badge: '緊鄰酒店步行 3 分鐘・免預約',
+            address: '東京都台東区上野5-27-5（御徒町高架下）',
+            website: 'https://www.google.com/search?tbm=isch&q=%E5%BE%A1%E5%BE%92%E7%94%BA+%E9%B6%8F%E3%81%A0%E3%81%97%E3%81%8A%E3%81%A7%E3%82%93',
+            price: '約 ¥2,500–¥4,000 / HK$125–HK$200',
+            note: '濃郁乳白雞白湯關東煮配炭火燒鳥，若航班延誤超過 21:45 才到上野，下樓步行即達完全無時間壓力。'
+          },
+          {
+            name: '上野恩賜公園「櫻花大道」冬季點燈 ＆ 唐吉訶德上野店',
+            jpName: '上野恩賜公園 さくら通り',
+            category: '冬夜散步採買',
+            hours: '櫻花大道亮燈至約 22:00 ｜ 唐吉訶德 24 小時營業',
+            isFixed: false,
+            address: '東京都台東区上野公園',
+            website: 'https://www.kensetsu.metro.tokyo.lg.jp/jimusho/toubuk/ueno',
+            price: '免費觀賞',
+            note: '餐後散步欣賞冬日夜櫻 LED 燈飾與阿美橫丁歲末燈火，順逛 24 小時唐吉訶德補貨日用品與宵夜甜品。'
+          }
+        ]
+      },
+
+      day2: {
+        dayNum: 'DAY 2',
+        date: '2026年12月17日（週四）',
+        title: '鎌倉 ＋ 江之島・當代陶藝畫廊與冬日海景點燈',
+        subtitle: '白天巡禮日本一線當代陶藝畫廊與百年「鎌倉彫」工藝老店，午後乘復古江之電沿湘南海岸前往江之島賞富士山日落與水晶燈飾。',
+        routeBanner: '上野站搭 JR 上野東京線直達鎌倉站（約 60 分鐘）＋ 全日使用「江之電一日券（のりおりくん）」¥800 / HK$40',
+        items: [
+          {
+            name: '鶴岡八幡宮 ＆ 小町通商店街',
+            jpName: '鶴岡八幡宮',
+            category: '景點與點燈',
+            hours: '參拜 06:00 – 20:30 ｜ 小町通店鋪約 10:00 – 18:00',
+            isFixed: false,
+            badge: '古都參拜・湘南吻仔魚丼午餐',
+            address: '神奈川県鎌倉市雪ノ下2-1-31',
+            website: 'https://www.hachimangu.or.jp/',
+            price: '參拜免費｜午餐約 ¥1,500–¥2,200 / HK$75–HK$110',
+            note: '沿若宮大路段葛參道參拜鎌倉古都地標，並於小町通或御成通品嚐湘南名物生熟雙色「吻仔魚蓋飯（しらす丼）」與現烤抹茶雪糕。'
+          },
+          {
+            name: 'ぎゃらりいおくむら（Gallery Okumura）',
+            jpName: 'ぎゃらりいおくむら',
+            category: '陶藝與工藝',
+            hours: '營業時間 11:00 – 17:00（週一、二公休）',
+            isFixed: false,
+            badge: '1976年創立藝術工藝畫廊',
+            address: '神奈川県鎌倉市雪ノ下2-12-11',
+            website: 'https://gallery-okumura.jp/',
+            price: '免費參觀',
+            note: '位於鶴岡八幡宮參道旁，展售日本現代陶藝作品、日本畫與石版畫，作品沉穩雅致。'
+          },
+          {
+            name: 'うつわ祥見（Utsuwa Shoken onari NEAR / Sasuke 本店）',
+            jpName: 'うつわ祥見 onari NEAR',
+            category: '陶藝與工藝',
+            hours: 'onari NEAR 11:00 – 18:00 ｜ Sasuke 本店 12:00 – 18:00',
+            isFixed: false,
+            badge: '日本一線當代陶藝作家手作孤品',
+            address: '神奈川県鎌倉市御成町5-28（Sasuke 本店：佐助1-18-20）',
+            website: 'https://utsuwa-shoken.com/',
+            price: '作家手作器皿約 ¥3,500–¥25,000+',
+            note: '日本當代生活陶藝指標畫廊，代理數十位知名與新銳陶藝家手作孤品，專精粗陶、灰釉與隨使用產生肌理變化的器皿。'
+          },
+          {
+            name: '寸松堂（Sunsho-do）',
+            jpName: '鎌倉彫 寸松堂',
+            category: '陶藝與工藝',
+            hours: '營業時間 10:00 – 17:30',
+            isFixed: false,
+            badge: '1936年登錄有形文化財・「鎌倉彫」百年老店',
+            address: '神奈川県鎌倉市笹目町5-1',
+            website: 'https://www.trip-kamakura.com/facility/detail.php?id=178',
+            price: '茶托／小皿約 ¥4,000 起',
+            note: '由比濱通上的國家登錄有形文化財木造建築，專營日本遺產傳統漆器木雕工藝「鎌倉彫」，手作雕紋反覆髹漆打磨，極具收藏價值。'
+          },
+          {
+            name: '江之電沿線：長谷寺 ＆ 鎌倉高校前平交道',
+            jpName: '鎌倉高校前駅',
+            category: '景點與點燈',
+            hours: '長谷寺 08:00 – 16:30（12月日落約 16:30）',
+            isFixed: false,
+            badge: '復古電車海岸線・《灌籃高手》平交道夕陽',
+            address: '神奈川県鎌倉市腰越1-1-25（長谷寺：長谷3-11-2）',
+            website: 'https://www.enoden.co.jp/',
+            price: '長谷寺 ¥400｜憑江之電一日券無限上下車',
+            note: '搭乘復古綠皮江之電穿梭民宅與湘南海岸，於鎌倉高校前平交道欣賞夕陽海景與遠方雪頂富士山剪影。'
+          },
+          {
+            name: '江之島 ＆ 冬季點燈「湘南の宝石」',
+            jpName: '江の島サムエル・コッキング苑',
+            category: '景點與點燈',
+            hours: '夜間點燈 17:00 – 20:00（19:30 最後入場）',
+            isFixed: false,
+            badge: '關東三大冬季燈飾・藍紫色水晶光海',
+            address: '神奈川県藤沢市江の島2-3-28',
+            website: 'https://enoshima-seacandle.com/',
+            price: '約 ¥500–¥1,300 / HK$25–HK$65（植物園＋燈塔）',
+            note: '建議善用戶外付費手扶梯 Escar 省力登頂，置身 Samuel Cocking 植物園與 Sea Candle 展望燈塔的璀璨光海。餐後由藤澤站搭 JR 上野東京線直達返回上野。'
+          }
+        ]
+      },
+
+      day3: {
+        dayNum: 'DAY 3',
+        date: '2026年12月18日（週五）',
+        title: '上野雙美術館・谷根千百年咖啡・合羽橋陶瓷',
+        subtitle: '先品嚐高性價比厚切炸豬排，依序參觀上野公園世界遺產建築與浮世繪特展，漫步谷根千大正百年咖啡館並趕在 17:00 前於合羽橋採買日本手作陶瓷。',
+        routeBanner: '上野雙館 ➔ 往西北散步入谷根千 ➔ 合羽橋道具街採買陶瓷（16:00 前抵達）➔ 南下秋葉原夜逛',
+        items: [
+          {
+            name: '豬排山家 上野店（とんかつ山家）',
+            jpName: 'とんかつ山家 上野店',
+            category: '咖啡與美食',
+            hours: '午市 11:00 – 15:00 ｜ 晚市 17:00 – 21:00',
+            isFixed: false,
+            badge: '建議 11:30 前到店排第一輪',
+            address: '東京都台東区上野4-5-1',
+            website: 'https://www.google.com/search?tbm=isch&q=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%E5%B1%B1%E5%AE%B6+%E4%B8%8A%E9%87%8E%E5%BA%97',
+            price: '厚切炸豬排定食約 ¥1,000–¥1,500 / HK$50–HK$75',
+            note: '高性價比現炸厚切日式炸豬排定食，外酥內嫩、份量十足，趕在 12:00 上班族午休前入座最省時。'
+          },
+          {
+            name: '東京國立博物館',
+            jpName: '東京国立博物館',
+            category: '美術館',
+            hours: '開館時間 09:30 – 17:00（週五延長開館）',
+            isFixed: false,
+            isBookedExhibition: true,
+            badge: '已預訂展覽・歌川廣重浮世繪特展',
+            address: '東京都台東区上野公園13-9',
+            website: 'https://www.tnm.jp/',
+            price: '特展門票約 ¥2,100 / HK$105',
+            note: '鑑賞「歌川廣重：江戶日本的新視角」木版畫原作，憑同日門票亦可順覽本館日本茶道名陶與東洋館古陶瓷珍藏。'
+          },
+          {
+            name: '國立西洋美術館',
+            jpName: '国立西洋美術館',
+            category: '美術館',
+            hours: '開館時間 09:30 – 17:30（週五延長至 20:00）',
+            isFixed: false,
+            badge: '勒·柯比意世界遺產建築・羅丹《沉思者》',
+            address: '東京都台東区上野公園7-7',
+            website: 'https://www.nmwa.go.jp/',
+            price: '常設展約 ¥500 / HK$25',
+            note: '距東博步行 5 分鐘，欣賞現代主義建築大師勒·柯比意設計的世界遺產主館、前庭羅丹《沉思者》《地獄之門》青銅雕塑及常設西洋名畫。'
+          },
+          {
+            name: '谷根千老街散步 ＆ カヤバ珈琲（Kayaba Coffee）',
+            jpName: 'カヤバ珈琲',
+            category: '咖啡與美食',
+            hours: '營業時間 08:00 – 18:00（週一公休）',
+            isFixed: false,
+            badge: '1916年大正百年町家老屋咖啡',
+            address: '東京都台東区谷中6-1-29',
+            website: 'https://www.instagram.com/kayabacoffee/',
+            price: '約 ¥900–¥1,500 / HK$45–HK$75',
+            note: '從上野公園西北側步行進入谷中銀座老街圈，造訪保留昭和招牌與木造建築美學的百年町家咖啡館，必點招牌「俄羅斯咖啡」與厚切雞蛋三明治。'
+          },
+          {
+            name: '合羽橋道具街（田窯 ＆ 風和里）',
+            jpName: '和の器 田窯',
+            category: '陶瓷與老街',
+            hours: '多數店鋪營業時間 09:30 – 17:00 / 17:30',
+            isFixed: false,
+            badge: '務必 16:00 前抵達・日本手作陶瓷採買',
+            address: '東京都台東区松が谷3-18-2 一帶（田窯：西浅草1-4-3）',
+            website: 'https://www.dengama.jp/',
+            price: '視個人器皿採購預算',
+            note: '重點逛和風陶器專賣店「田窯」與「風和里」，選購美濃燒、有田燒、九谷燒手作茶碗與清酒杯（結帳可請店員免費加包防撞氣泡紙）。'
+          },
+          {
+            name: '秋葉原電器動漫街夜逛',
+            jpName: '秋葉原ラジオ会館',
+            category: '陶瓷與老街',
+            hours: '多數商場營業至 20:00 – 21:00',
+            isFixed: false,
+            badge: '無線電會館・MANDARAKE COMPLEX',
+            address: '東京都千代田区外神田1-15-16（MANDARAKE：外神田3-11-12）',
+            website: 'https://akihabara-radiokaikan.co.jp/',
+            price: '免費入場',
+            note: '道具街打烊後搭銀座線兩站至秋葉原，巡禮 10 層樓無線電會館模型手辦與 8 層樓 MANDARAKE 絕版懷舊動漫收藏。'
+          }
+        ]
+      },
+
+      day4: {
+        dayNum: 'DAY 4',
+        date: '2026年12月19日（週六）',
+        title: '淺草羽子板市・壽喜燒・銀座咖啡與烏冬・初台雙展・惠比壽點燈與壽司',
+        subtitle: '上午體驗淺草寺歲末羽子板市並準時享用已預訂的壽喜燒，午後轉往銀座朝聖盆栽咖啡、淺焙手沖與花山烏冬，接續初台新媒體雙展與惠比壽聖誕點燈、江戶前壽司饗宴。',
+        routeBanner: '淺草 ➔ 銀座線/淺草線赴銀座 ➔ 丸之內線轉京王新線赴初台 ➔ JR 山手線赴惠比壽',
+        items: [
+          {
+            name: '淺草寺「羽子板市」歲末開運市集',
+            jpName: '浅草寺 羽子板市',
+            category: '展覽與點燈',
+            hours: '市集時間約 09:00 – 20:00（小吃店約 09:00 – 18:00）',
+            isFixed: false,
+            badge: '歲末最終日市集・仲見世通街頭小吃',
+            address: '東京都台東区浅草2-3-1',
+            website: 'https://www.senso-ji.jp/',
+            price: '免費入場｜小吃約 ¥1,300 / HK$66',
+            note: '把握 12/19 最後一天江戶歲末開運市集，觀賞歌舞伎立體羽子板與拍手祈福儀式；順吃花月堂菠蘿麵包、淺草メンチ炸肉餅與壽々喜園濃抹茶冰。'
+          },
+          {
+            name: 'MO-MO-PARADISE 淺草雷門店',
+            jpName: 'モーモーパラダイス 浅草雷門店',
+            category: '預約與美食',
+            hours: '【已預約 11:30】營業時間 11:30 – 22:30',
+            isFixed: true,
+            badge: '已確認預約 11:30（5位成人）',
+            address: '東京都台東区雷門2-16-9 Hulic & New 雷門 4F',
+            website: 'https://mo-mo-paradise.com/pages/shop-list/asakusa',
+            price: '約 ¥3,500–¥4,800 / HK$175–HK$240',
+            note: '位於雷門正對面，任食嚴選國產牛／和牛壽喜燒、時蔬與烏龍麵，5 人同桌舒適寬敞，準時入座免排隊。'
+          },
+          {
+            name: 'BONGENCOFFEE Tokyo Ginza',
+            jpName: 'BONGENCOFFEE Tokyo Ginza',
+            category: '精品咖啡',
+            hours: '營業時間 10:00 – 17:00',
+            isFixed: false,
+            badge: '日式松樹盆栽極簡空間',
+            address: '東京都中央区銀座2-16-3',
+            website: 'https://ginza-bongen.jp/',
+            price: '約 ¥800–¥1,500 / HK$40–HK$75',
+            note: '純白原木空間中央擺放蒼勁日本松樹盆栽，將茶道美學融入精品咖啡，推薦濃厚「盆栽拿鐵」與宇治抹茶拿鐵。'
+          },
+          {
+            name: 'GLITCH COFFEE GINZA',
+            jpName: 'GLITCH COFFEE GINZA',
+            category: '精品咖啡',
+            hours: '營業時間 09:00 – 18:00',
+            isFixed: false,
+            badge: '聞香挑選稀有莊園淺焙手沖',
+            address: '東京都中央区銀座4-14-8 VORT銀座イーストIII 1F',
+            website: 'https://glitchcoffee.com/',
+            price: '約 ¥900–¥1,600 / HK$45–HK$80',
+            note: '距東銀座站與花山烏冬步行僅數分鐘，吧台陳列數十款稀有莊園豆供逐一聞香挑選，咖啡師一對一解說花果風味。'
+          },
+          {
+            name: '五代目花山烏冬 銀座店',
+            jpName: '五代目 花山うどん 銀座店',
+            category: '預約與美食',
+            hours: '午市營業時間 11:00 – 15:30 左右售完截單',
+            isFixed: false,
+            badge: '建議 14:15 前排隊・招牌「鬼ひも川」寬烏冬',
+            address: '東京都中央区銀座3-14-13',
+            website: 'https://www.hanayamaudon.co.jp/ginza/',
+            price: '約 ¥1,500–¥2,200 / HK$75–HK$110',
+            note: '品嚐寬度達 5 公分的招牌超寬扁冷／熱烏冬，滑溜彈牙。建議單點烏冬保留胃口迎接晚上壽司大餐。'
+          },
+          {
+            name: '初台雙展：NTT ICC（4F）＆ Tokyo Opera City Art Gallery（3F）',
+            jpName: 'NTTインターコミュニケーション・センター [ICC]',
+            category: '展覽與點燈',
+            hours: 'NTT ICC 11:00 – 18:00（17:30 最後入場）｜ Opera City 11:00 – 19:00',
+            isFixed: false,
+            isBookedExhibition: true,
+            badge: '已預訂展覽・4F NTT ICC 18:00 閉館務必先看',
+            address: '東京都新宿区西新宿3-20-2 Tokyo Opera City Tower 4F & 3F',
+            website: 'https://www.ntticc.or.jp/',
+            price: 'NTT ICC 約 ¥800（HK$40）｜ Opera City 約 ¥1,400（HK$70）',
+            note: '銀座搭丸之內線轉京王新線直達初台站（約 25 分）。兩展同棟，請先上 4F 看新媒體藝術展，再下 3F 逛空間藝術特展。'
+          },
+          {
+            name: '惠比壽花園廣場 冬季點燈',
+            jpName: '恵比寿ガーデンプレイス',
+            category: '展覽與點燈',
+            hours: '亮燈時間 16:00 – 23:00',
+            isFixed: false,
+            badge: 'Baccarat 巨型水晶吊燈・歐風聖誕燈飾',
+            address: '東京都渋谷区恵比寿4-20',
+            website: 'https://gardenplace.jp/',
+            price: '免費觀賞',
+            note: '初台搭京王新線至新宿轉 JR 山手線直達惠比壽站（約 20 分），欣賞世界最大級 Baccarat 巴卡拉水晶吊燈與聖誕廣場燈飾。'
+          },
+          {
+            name: 'Sushi Yoshikawa Ebisu（惠比壽 壽司吉川）',
+            jpName: '鮨よしかわ 恵比寿',
+            category: '預約與美食',
+            hours: '【已預約 20:30】營業時間 17:00 – 23:00',
+            isFixed: true,
+            badge: '已確認預約 20:30（5位成人）',
+            address: '東京都渋谷区恵比寿1-6-3 ゼネラル恵比寿イースト 1F',
+            website: 'https://sushi-yoshikawa.jp/ebisu/',
+            price: '約 ¥8,000–¥12,000 / HK$400–HK$600',
+            note: '距惠比壽站步行約 3 分鐘，享用創意江戶前壽司與招牌豪華海鮮卷物晚餐，為東京之旅畫下完美句點。'
+          }
+        ]
+      },
+
+      day5: {
+        dayNum: 'DAY 5',
+        date: '2026年12月20日（週日 / 最後一天）',
+        title: '酒店 Check-out・前往成田機場・返抵香港',
+        subtitle: '搭乘清晨 09:05 早班機回港，建議 05:45 辦理退房並於 06:00 出發，務必於 07:00 前抵達成田第一航廈辦理登機與行李託運。',
+        hotelCard: {
+          type: 'CHECK-OUT 酒店退房資訊',
+          timeBadge: '標準退房 10:00 前（建議 05:45 – 06:00 退房出發）',
+          name: '上野御徒町曼迪高級酒店',
+          enName: 'hotel MONday Premium Ueno Okachimachi',
+          jpName: 'hotel MONday Premium 上野御徒町',
+          address: '東京都台東区台東3-41-7',
+          website: 'https://hotel-monday.com/okachimachi/',
+          rooms: '5 位成人・2 間客房（請確認無遺留護照、充電器與退稅單）',
+          note: '酒店提供 24 小時前台服務，清晨 05:45 可隨時辦理快速退房手續。建議前一晚先整理好行李並結清任何房內額外消費。'
+        },
+        transitCard: {
+          title: '清晨前往成田機場 T1 交通建議（建議 06:00 出發）',
+          badge: '務必於 07:00 前抵達 NRT T1',
+          primary: '首推 7 人座機場送機專車（約 60 分鐘）：提前預約 06:00 於酒店門口上車直達成田 T1，5 人連同大型行李免搬運轉乘，人均約 ¥2,600–¥3,200（HK$130–HK$160）。',
+          secondary: '京成 Skyliner 首班車（約 41 分鐘）：步行至京成上野站搭乘首班 Skyliner 直達成田 T1，單程約 ¥2,580（HK$129），機場免稅店約 07:30 起陸續營業。'
+        },
+        flight: {
+          direction: '回程航班｜RETURN FLIGHT',
+          airline: '香港航空 Hong Kong Airlines',
+          flightNo: 'HX607',
+          date: '2026年12月20日（週日）',
+          depTime: '09:05',
+          depCode: 'NRT',
+          depTerminal: '東京成田國際機場 T1',
+          arrTime: '13:40',
+          arrCode: 'HKG',
+          arrTerminal: '香港國際機場 T1',
+          duration: '直飛約 5 小時 35 分鐘',
+          pax: '5 位成人｜建議 07:00 前抵達機場辦理登機及行李託運'
+        },
+        packingTip: {
+          title: '易碎戰利品打包提醒（黑膠唱片 ＆ 手作陶瓷）',
+          note: '在鎌倉（うつわ祥見、寸松堂）與合羽橋道具街購入的手作陶瓷器皿及黑膠唱片，建議使用氣泡紙妥善包覆後放入隨身背包或登機箱手提上機；若需託運，務必置於硬殼行李箱衣物正中央緩衝防撞。'
+        }
+      }
+    };
+
+    const INITIAL_CHECKLIST = [
+      { id: 'c1', group: 'confirmed', text: '【已預約】Day 3 (12/18) 東京國立博物館「歌川廣重特展」門票', done: true },
+      { id: 'c2', group: 'confirmed', text: '【已預約】Day 4 (12/19) 11:30 Mo-Mo-Paradise 淺草雷門店（5位成人）', done: true },
+      { id: 'c3', group: 'confirmed', text: '【已預約】Day 4 (12/19) 初台雙展：NTT ICC ＆ Opera City Art Gallery', done: true },
+      { id: 'c4', group: 'confirmed', text: '【已預約】Day 4 (12/19) 20:30 Sushi Yoshikawa Ebisu 惠比壽（5位成人）', done: true },
+      { id: 't2', group: 'todo', text: '預訂 Day 1 (12/16) 晚間 湯島 おでん こなから 本店（5位）', done: false },
+      { id: 't5', group: 'todo', text: '預約 Day 5 (12/20) 06:00 上野酒店 ➔ 成田 T1 7人座機場送機專車', done: false },
+      { id: 'p1', group: 'packing', text: '攜帶氣泡紙／防撞袋（妥善包裝鎌倉與合羽橋手作陶瓷手提上機）', done: false },
+      { id: 'p2', group: 'packing', text: '攜帶防風保暖大衣與圍巾（12月鎌倉海邊與江之島傍晚海風較涼）', done: false }
+    ];
+
+    // State
+    let currentTab = 'day1';
+    let currentFilter = '全部';
+    let exchangeRate = 0.05; // 100 JPY = 5.0 HKD
+    let checklist = [];
+
+    function loadState() {
+      try {
+        const savedList = localStorage.getItem('tokyo_guide_2026_checklist_v3');
+        checklist = savedList ? JSON.parse(savedList) : JSON.parse(JSON.stringify(INITIAL_CHECKLIST));
+        const savedRate = localStorage.getItem('tokyo_guide_2026_rate');
+        if (savedRate && !isNaN(parseFloat(savedRate))) {
+          exchangeRate = parseFloat(savedRate);
+        }
+      } catch (e) {
+        checklist = JSON.parse(JSON.stringify(INITIAL_CHECKLIST));
+      }
+    }
+
+    function saveChecklist() {
+      try {
+        localStorage.setItem('tokyo_guide_2026_checklist_v3', JSON.stringify(checklist));
+      } catch (e) {}
+    }
+
+    function toggleCheck(id) {
+      checklist = checklist.map(item => item.id === id ? { ...item, done: !item.done } : item);
+      saveChecklist();
+      renderMain();
+    }
+
+    function resetChecklist() {
+      checklist = JSON.parse(JSON.stringify(INITIAL_CHECKLIST));
+      saveChecklist();
+      renderMain();
+      showToast('已重設行前預約與檢查清單');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 2000);
+    }
+
+    function copyText(text) {
+      const el = document.createElement('textarea');
+      el.value = text;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+      showToast('已複製地址！');
+    }
+
+    function getMapsUrl(jpName, address) {
+      const q = encodeURIComponent(`${jpName} ${address}`);
+      return `https://www.google.com/maps/search/?api=1&query=${q}`;
+    }
+
+    function renderNavigation() {
+      const topTabs = document.getElementById('topTabs');
+      topTabs.innerHTML = TABS.map(tab => {
+        const active = tab.id === currentTab;
+        return `
+          <button
+            onclick="switchTab('${tab.id}')"
+            class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border ${
+              active
+                ? 'bg-ink text-washi border-ink shadow-sm'
+                : 'bg-cardbg text-muted border-hairline hover:text-ink hover:border-ink/40'
+            }"
+          >
+            ${tab.label}
+          </button>
+        `;
+      }).join('');
+
+      TABS.forEach(tab => {
+        const btn = document.getElementById(`bnav-${tab.id}`);
+        if (!btn) return;
+        const active = tab.id === currentTab;
+        btn.classList.toggle('text-persimmon', active);
+        btn.classList.toggle('bg-persimmon/10', active);
+        btn.classList.toggle('text-muted', !active);
+      });
+    }
+
+    function switchTab(tabId) {
+      currentTab = tabId;
+      currentFilter = '全部';
+      renderNavigation();
+      renderMain();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      renderMain();
+    }
+
+    // Boarding Pass Component
+    function renderBoardingPass(flight) {
+      return `
+        <section class="bg-cardbg rounded-2xl border border-hairline shadow-sm overflow-hidden">
+          <!-- Ticket Top Strip -->
+          <div class="bg-ink text-washi px-4 py-2.5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-persimmon text-xs">✈</span>
+              <span class="text-[11px] font-bold tracking-wider uppercase">${flight.direction}</span>
+            </div>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-persimmon text-white">${flight.flightNo}</span>
+          </div>
+
+          <div class="p-4">
+            <div class="flex justify-between items-center text-[11px] text-muted mb-3">
+              <span class="font-medium text-ink">${flight.airline}</span>
+              <span>${flight.date}</span>
+            </div>
+
+            <!-- Route Times -->
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="font-serif text-2xl font-bold text-ink leading-none">${flight.depTime}</p>
+                <p class="text-xs font-bold text-persimmon mt-1">${flight.depCode}</p>
+                <p class="text-[11px] text-muted mt-0.5">${flight.depTerminal}</p>
+              </div>
+
+              <div class="flex-1 px-2 flex flex-col items-center text-center">
+                <span class="text-[10px] font-medium text-muted mb-1">${flight.duration}</span>
+                <div class="w-full flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-ink"></span>
+                  <div class="flex-1 border-t border-dashed border-ink/40"></div>
+                  <span class="text-persimmon text-xs">✈</span>
+                  <div class="flex-1 border-t border-dashed border-ink/40"></div>
+                  <span class="w-1.5 h-1.5 rounded-full bg-celadon"></span>
+                </div>
+              </div>
+
+              <div class="text-right">
+                <p class="font-serif text-2xl font-bold text-ink leading-none">${flight.arrTime}</p>
+                <p class="text-xs font-bold text-celadon mt-1">${flight.arrCode}</p>
+                <p class="text-[11px] text-muted mt-0.5">${flight.arrTerminal}</p>
+              </div>
+            </div>
+
+            <!-- Ticket Perforation Divider -->
+            <div class="ticket-divider my-3.5"></div>
+
+            <div class="flex items-center justify-between text-[11px] text-muted">
+              <span>${flight.pax}</span>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // Hotel Check-in / Check-out Card Component
+    function renderHotelCard(hotel) {
+      return `
+        <section class="bg-cardbg rounded-2xl p-4 border-2 border-celadon/40 shadow-sm space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <span class="text-[11px] font-bold tracking-wider text-celadon uppercase">${hotel.type}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-celadon text-white text-[11px] font-semibold">
+              ${hotel.timeBadge}
+            </span>
+          </div>
+
+          <div>
+            <h3 class="font-serif text-base font-bold text-ink">${hotel.name}</h3>
+            <p class="text-[11px] text-muted">${hotel.enName}</p>
+          </div>
+
+          <div class="bg-sand/70 rounded-xl p-2.5 border border-hairline text-xs space-y-1">
+            <p class="font-semibold text-ink">🛏️ ${hotel.rooms}</p>
+            <p class="text-muted">📍 ${hotel.address}</p>
+          </div>
+
+          <p class="text-xs text-ink/85 leading-relaxed">${hotel.note}</p>
+
+          <div class="pt-1 flex flex-wrap gap-2">
+            <a href="${getMapsUrl(hotel.jpName, hotel.address)}" target="_blank" rel="noopener" class="flex-1 min-w-[110px] inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-celadon text-white text-xs font-semibold hover:bg-celadon/90 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Google Maps
+            </a>
+            ${hotel.website ? `
+              <a href="${hotel.website}" target="_blank" rel="noopener" class="flex-1 min-w-[110px] inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-persimmon/10 hover:bg-persimmon/20 text-persimmon border border-persimmon/30 text-xs font-semibold transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                官網／看照片
+              </a>
+            ` : ''}
+            <button onclick="copyText('${hotel.address}')" class="py-2 px-3 rounded-xl bg-washi hover:bg-sand text-ink border border-hairline text-xs font-medium transition-colors">
+              複製地址
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    // Transit Info Card Component
+    function renderTransitCard(transit) {
+      return `
+        <section class="bg-cardbg rounded-2xl p-4 border border-hairline shadow-sm space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-serif text-sm font-bold text-ink">🚄 ${transit.title}</h3>
+            <span class="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded bg-persimmon/10 text-persimmon">${transit.badge}</span>
+          </div>
+          <p class="text-xs text-ink/90 leading-relaxed bg-sand/60 p-2.5 rounded-xl border border-hairline/80">
+            ${transit.primary}
+          </p>
+          <p class="text-xs text-muted leading-relaxed">
+            ${transit.secondary}
+          </p>
+        </section>
+      `;
+    }
+
+    // Venue / Activity Card Component
+    function renderVenueCard(item) {
+      const isHighlighted = item.isFixed || item.isBookedExhibition;
+      return `
+        <article class="bg-cardbg rounded-2xl p-4 border ${isHighlighted ? 'border-persimmon/65 ring-1 ring-persimmon/15' : 'border-hairline'} shadow-sm space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold ${
+              item.isFixed
+                ? 'bg-persimmon text-white'
+                : 'bg-sand text-ink border border-hairline'
+            }">
+              <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              ${item.hours}
+            </span>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-celadon/10 text-celadon">
+              ${item.category}
+            </span>
+          </div>
+
+          <div>
+            <h3 class="font-serif text-[15px] font-bold ${item.isBookedExhibition ? 'text-persimmon' : 'text-ink'} leading-snug">${item.name}</h3>
+            ${item.badge ? `<span class="inline-block mt-1 text-[11px] font-semibold text-persimmon bg-persimmon/10 px-2 py-0.5 rounded">${item.badge}</span>` : ''}
+          </div>
+
+          <p class="text-xs text-ink/85 leading-relaxed">${item.note}</p>
+
+          <div class="pt-2 border-t border-hairline/80 space-y-1 text-xs">
+            <div class="flex items-start gap-1.5 text-celadon font-semibold">
+              <span>💴</span>
+              <span>${item.price}</span>
+            </div>
+            <div class="flex items-start gap-1.5 text-muted">
+              <span>📍</span>
+              <span class="break-all">${item.address}</span>
+            </div>
+          </div>
+
+          <div class="pt-1 flex flex-wrap gap-2">
+            <a href="${getMapsUrl(item.jpName, item.address)}" target="_blank" rel="noopener" class="flex-1 min-w-[105px] inline-flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-washi hover:bg-sand text-ink border border-hairline text-xs font-semibold transition-colors">
+              <svg class="w-3.5 h-3.5 text-persimmon" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Google Maps
+            </a>
+            ${item.website ? `
+              <a href="${item.website}" target="_blank" rel="noopener" class="flex-1 min-w-[105px] inline-flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-persimmon/10 hover:bg-persimmon/20 text-persimmon border border-persimmon/30 text-xs font-semibold transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                官網／看照片
+              </a>
+            ` : ''}
+            <button onclick="copyText('${item.address}')" class="py-2 px-2.5 rounded-xl bg-washi hover:bg-sand text-muted hover:text-ink border border-hairline text-xs font-medium transition-colors">
+              複製地址
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    // Bottom Prev / Next Day Switcher
+    function renderDayPagination(tabId) {
+      const idx = TABS.findIndex(t => t.id === tabId);
+      const prev = idx > 0 ? TABS[idx - 1] : null;
+      const next = idx < TABS.length - 1 ? TABS[idx + 1] : null;
+
+      return `
+        <div class="pt-3 flex items-center justify-between gap-2.5">
+          ${prev ? `
+            <button onclick="switchTab('${prev.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-cardbg border border-hairline text-xs font-semibold text-ink hover:bg-sand transition-colors">
+              ← Prev Day (${prev.label})
+            </button>
+          ` : '<div class="flex-1"></div>'}
+          ${next ? `
+            <button onclick="switchTab('${next.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-ink text-washi text-xs font-semibold hover:bg-ink/90 transition-colors">
+              Next Day (${next.label}) →
+            </button>
+          ` : '<div class="flex-1"></div>'}
+        </div>
+      `;
+    }
+
+    // Render Standalone Day Page
+    function renderDayPage(dayKey) {
+      const data = ITINERARY[dayKey];
+      const filters = DAY_FILTERS[dayKey] || null;
+      const items = data.items || [];
+      const filteredItems = (!filters || currentFilter === '全部')
+        ? items
+        : items.filter(item => item.category === currentFilter);
+
+      return `
+        <div class="space-y-3.5 fade-in">
+          <!-- Page Header -->
+          <div class="bg-cardbg rounded-2xl p-4 border border-hairline shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold tracking-wider text-persimmon">${data.dayNum}｜${data.date}</span>
+            </div>
+            <h2 class="font-serif text-base font-bold text-ink mt-1 leading-snug">${data.title}</h2>
+            ${data.routeBanner ? `
+              <div class="mt-2.5 px-3 py-2 rounded-xl bg-celadon/10 border border-celadon/25 text-[11px] font-medium text-celadon leading-relaxed">
+                🚃 <strong>交通動線：</strong>${data.routeBanner}
+              </div>
+            ` : ''}
+            <p class="text-xs text-muted mt-2 leading-relaxed">${data.subtitle}</p>
+          </div>
+
+          <!-- Day 1 Order: Outbound Flight -> Airport Transit -> Hotel Check-in -> Evening Oden -->
+          ${dayKey === 'day1' ? `
+            ${renderBoardingPass(data.flight)}
+            ${renderTransitCard(data.transitCard)}
+            ${renderHotelCard(data.hotelCard)}
+            <div class="pt-1">
+              <h3 class="font-serif text-sm font-bold text-ink px-1 mb-2">夜晚關東煮推介 &amp; 冬夜點燈（跟住 Opening Hours 彈性去食）</h3>
+              <div class="space-y-3">
+                ${items.map(renderVenueCard).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Day 5 Order: Hotel Check-out -> Morning Airport Transit -> Return Flight -> Fragile Packing Tip -->
+          ${dayKey === 'day5' ? `
+            ${renderHotelCard(data.hotelCard)}
+            ${renderTransitCard(data.transitCard)}
+            ${renderBoardingPass(data.flight)}
+            <section class="bg-persimmon/10 rounded-2xl p-4 border border-persimmon/30 space-y-1.5">
+              <h3 class="font-serif text-sm font-bold text-persimmon">🏺 ${data.packingTip.title}</h3>
+              <p class="text-xs text-ink/85 leading-relaxed">${data.packingTip.note}</p>
+            </section>
+          ` : ''}
+
+          <!-- Day 2, 3, 4 Filter Chips + Venue Cards -->
+          ${(dayKey === 'day2' || dayKey === 'day3' || dayKey === 'day4') ? `
+            ${filters ? `
+              <div class="flex overflow-x-auto no-scrollbar gap-1.5 py-0.5">
+                ${filters.map(cat => {
+                  const active = cat === currentFilter;
+                  return `
+                    <button onclick="setFilter('${cat}')" class="shrink-0 px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
+                      active
+                        ? 'bg-celadon text-white border-celadon'
+                        : 'bg-cardbg text-muted border-hairline hover:text-ink'
+                    }">
+                      ${cat}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+            <div class="space-y-3">
+              ${filteredItems.map(renderVenueCard).join('')}
+            </div>
+          ` : ''}
+
+          ${renderDayPagination(dayKey)}
+        </div>
+      `;
+    }
+
+    // Currency Converter Logic
+    function updateConverter(source) {
+      const jpyEl = document.getElementById('jpyInput');
+      const hkdEl = document.getElementById('hkdInput');
+      const rateEl = document.getElementById('rateInput');
+      if (rateEl) {
+        const r = parseFloat(rateEl.value);
+        if (!isNaN(r) && r > 0) {
+          exchangeRate = r / 100;
+          try { localStorage.setItem('tokyo_guide_2026_rate', String(exchangeRate)); } catch (e) {}
+        }
+      }
+      if (!jpyEl || !hkdEl) return;
+      if (source === 'jpy' || source === 'rate') {
+        const jpy = parseFloat(jpyEl.value);
+        hkdEl.value = isNaN(jpy) ? '' : (jpy * exchangeRate).toFixed(1);
+      } else {
+        const hkd = parseFloat(hkdEl.value);
+        jpyEl.value = isNaN(hkd) ? '' : Math.round(hkd / exchangeRate);
+      }
+    }
+
+    // Render Budget & Checklist Page
+    function renderBudgetPage() {
+      const confirmedItems = checklist.filter(i => i.group === 'confirmed');
+      const todoItems = checklist.filter(i => i.group === 'todo');
+      const packingItems = checklist.filter(i => i.group === 'packing');
+
+      const renderGroup = (title, colorClass, list) => `
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold ${colorClass}">${title}</h4>
+          <div class="space-y-1.5">
+            ${list.map(item => `
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-hairline bg-washi/70 hover:bg-sand/50 cursor-pointer transition-colors">
+                <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleCheck('${item.id}')" class="mt-0.5 w-4 h-4 rounded accent-[#C8553D] shrink-0" />
+                <span class="text-xs leading-relaxed ${item.done ? 'line-through text-muted' : 'text-ink font-medium'}">${item.text}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      return `
+        <div class="space-y-4 fade-in">
+          <!-- Interactive JPY <-> HKD Currency Converter -->
+          <section class="bg-cardbg rounded-2xl p-4 border border-hairline shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-bold tracking-wider text-persimmon uppercase">CURRENCY TOOL</span>
+                <h2 class="font-serif text-base font-bold text-ink">JPY ⇄ HKD Converter</h2>
+              </div>
+              <div class="flex items-center gap-1 bg-sand px-2 py-1 rounded-lg border border-hairline text-[11px]">
+                <span class="text-muted">100¥ =</span>
+                <input id="rateInput" type="number" step="0.01" value="${(exchangeRate * 100).toFixed(2)}" oninput="updateConverter('rate')" class="w-12 bg-transparent font-bold text-ink text-right focus:outline-none" />
+                <span class="text-muted">HK$</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-medium text-muted mb-1">JPY (¥)</label>
+                <input id="jpyInput" type="number" inputmode="decimal" value="5000" oninput="updateConverter('jpy')" class="w-full px-3 py-2 rounded-xl border border-hairline bg-washi text-sm font-bold text-ink focus:outline-none focus:border-persimmon" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-muted mb-1">HKD ($)</label>
+                <input id="hkdInput" type="number" inputmode="decimal" value="${(5000 * exchangeRate).toFixed(1)}" oninput="updateConverter('hkd')" class="w-full px-3 py-2 rounded-xl border border-hairline bg-washi text-sm font-bold text-celadon focus:outline-none focus:border-celadon" />
+              </div>
+            </div>
+
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+              ${[1000, 2500, 5000, 10000, 20000].map(amt => `
+                <button onclick="document.getElementById('jpyInput').value=${amt};updateConverter('jpy');" class="shrink-0 px-2.5 py-1 rounded-lg bg-sand hover:bg-hairline text-[11px] font-medium text-ink">
+                  ¥${amt.toLocaleString()}
+                </button>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- 5-Day Per-Person Budget Table -->
+          <section class="bg-cardbg rounded-2xl p-4 border border-hairline shadow-sm space-y-3">
+            <div>
+              <span class="text-[10px] font-bold tracking-wider text-celadon uppercase">PER PERSON ESTIMATE</span>
+              <h3 class="font-serif text-base font-bold text-ink">5 日每人當地花費預算（未計機票酒店）</h3>
+            </div>
+            <div class="divide-y divide-hairline text-xs">
+              <div class="py-2.5 flex justify-between items-start gap-2">
+                <div>
+                  <p class="font-semibold text-ink">Transport（含往返機場＆鎌倉一日券）</p>
+                  <p class="text-[11px] text-muted mt-0.5">Day 1 Skyliner (HK$129) + Day 2 鎌倉 JR 及 Enoden (HK$125) + 市區地鐵 + Day 5 7人送機專車均分 (HK$145)</p>
+                </div>
+                <span class="font-bold text-ink shrink-0">~HK$520 – 600</span>
+              </div>
+              <div class="py-2.5 flex justify-between items-start gap-2">
+                <div>
+                  <p class="font-semibold text-ink">Exhibitions &amp; Observatory（美術館＆點燈展望台）</p>
+                  <p class="text-[11px] text-muted mt-0.5">江之島點燈燈塔 (HK$65) + 東博廣重展 (HK$105) + 西洋美術館 (HK$25) + 初台雙展 (HK$110)</p>
+                </div>
+                <span class="font-bold text-ink shrink-0">~HK$305</span>
+              </div>
+              <div class="py-2.5 flex justify-between items-start gap-2">
+                <div>
+                  <p class="font-semibold text-ink">Dining, Coffee &amp; Snacks（餐飲、咖啡同掃街）</p>
+                  <p class="text-[11px] text-muted mt-0.5">關東煮 + 鎌倉吻仔魚丼 + 豬排山家 + 淺草壽喜燒 + 銀座咖啡＆花山烏冬 + 惠比壽壽司</p>
+                </div>
+                <span class="font-bold text-ink shrink-0">HK$1,850 – 2,500</span>
+              </div>
+              <div class="pt-3 flex justify-between items-center text-sm">
+                <span class="font-bold text-ink">Total Est. Per Person（未計陶瓷手信）</span>
+                <span class="font-serif font-bold text-persimmon">HK$2,675 – 3,405</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Interactive Checklist -->
+          <section class="bg-cardbg rounded-2xl p-4 border border-hairline shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-bold tracking-wider text-persimmon uppercase">BOOKING &amp; CHECKLIST</span>
+                <h3 class="font-serif text-base font-bold text-ink">Budget &amp; Checklist（行前預約與檢查清單）</h3>
+              </div>
+              <button onclick="resetChecklist()" class="text-[11px] text-muted underline hover:text-ink">Reset</button>
+            </div>
+            ${renderGroup('● 已 Book 實（Confirmed Bookings）', 'text-celadon', confirmedItems)}
+            ${renderGroup('● 記得 Cancel & 行前預訂（Action Items）', 'text-persimmon', todoItems)}
+            ${renderGroup('● 打包準備（Packing Reminders）', 'text-ink', packingItems)}
+          </section>
+
+          ${renderDayPagination('budget')}
+        </div>
+      `;
+    }
+
+    function renderMain() {
+      const main = document.getElementById('mainContent');
+      if (currentTab === 'budget') {
+        main.innerHTML = renderBudgetPage();
+      } else {
+        main.innerHTML = renderDayPage(currentTab);
+      }
+    }
+
+    // Boot
+    loadState();
+    renderNavigation();
+    renderMain();
+  </script>
+</body>
+</html>
