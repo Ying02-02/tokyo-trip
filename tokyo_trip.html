@@ -637,16 +637,16 @@
             name: '初台雙展：NTT ICC（4F）＆ Tokyo Opera City Art Gallery（3F）',
             jpName: 'NTTインターコミュニケーション・センター [ICC]',
             category: '展覽與點燈',
-            hours: 'NTT ICC 11:00 – 18:00（17:30 最後入場）｜ Opera City 11:00 – 19:00',
-            isFixed: false,
+            hours: '【已預約 11:00 入場】NTT ICC 11:00 – 18:00（17:30 最後入場）｜ Opera City 11:00 – 19:00',
+            isFixed: true,
             isBookedExhibition: true,
-            badge: '已預訂展覽・4F NTT ICC 18:00 閉館務必先看',
+            badge: '已確認預約 12/19 11:00 入場（4F NTT ICC）',
             address: '東京都新宿区西新宿3-20-2 Tokyo Opera City Tower 4F & 3F',
             lat: 35.6831,
             lng: 139.6869,
             website: 'https://www.ntticc.or.jp/',
             price: 'NTT ICC 約 ¥800（HK$40）｜ Opera City 約 ¥1,400（HK$70）',
-            note: '銀座搭丸之內線轉京王新線直達初台站（約 25 分）。兩展同棟，請先上 4F 看新媒體藝術展，再下 3F 逛空間藝術特展。'
+            note: '預約時段為 12/19 11:00（11:00–18:00 開放）。⚠️ 提醒：因同日 11:30 已預約淺草 Mo-Mo-Paradise（兩地車程約 45 分鐘），建議確認 NTT ICC 門票是否支援當日開館時段內彈性入場，或微調其中一項時間；抵達初台後先上 4F 再逛 3F。'
           },
           {
             name: '惠比壽花園廣場 冬季點燈',
@@ -729,7 +729,7 @@
       { id: 'c0', group: 'confirmed', text: '【已預約】Day 2 (12/17) 鎌倉王子大酒店（2間海景房｜15:00 Check-in / 12/18 11:00 Check-out）', done: true },
       { id: 'c1', group: 'confirmed', text: '【已預約】Day 3 (12/18) 東京國立博物館「歌川廣重特展」門票', done: true },
       { id: 'c2', group: 'confirmed', text: '【已預約】Day 4 (12/19) 11:30 Mo-Mo-Paradise 淺草雷門店（5位成人）', done: true },
-      { id: 'c3', group: 'confirmed', text: '【已預約】Day 4 (12/19) 初台雙展：NTT ICC ＆ Opera City Art Gallery', done: true },
+      { id: 'c3', group: 'confirmed', text: '【已預約】Day 4 (12/19) 11:00 初台 NTT ICC（11:00–18:00）＆ Opera City Art Gallery', done: true },
       { id: 'c4', group: 'confirmed', text: '【已預約】Day 4 (12/19) 20:30 Sushi Yoshikawa Ebisu 惠比壽（5位成人）', done: true },
       { id: 't2', group: 'todo', text: '預訂 Day 1 (12/16) 晚間 湯島 おでん こなから 本店（5位）', done: false },
       { id: 't5', group: 'todo', text: '預約 Day 5 (12/20) 06:00 上野酒店 ➔ 成田 T1 7人座機場送機專車', done: false },
@@ -1322,6 +1322,7 @@
                 }).join('')}
               </div>
             ` : ''}
+
             <div class="space-y-3">
               ${filteredItems.map(renderVenueCard).join('')}
             </div>
@@ -1332,7 +1333,6 @@
       `;
     }
 
-    // Currency Converter Logic
     function updateConverter(source) {
       const jpyEl = document.getElementById('jpyInput');
       const hkdEl = document.getElementById('hkdInput');
@@ -1341,7 +1341,9 @@
         const r = parseFloat(rateEl.value);
         if (!isNaN(r) && r > 0) {
           exchangeRate = r / 100;
-          try { localStorage.setItem('tokyo_guide_2026_rate', String(exchangeRate)); } catch (e) {}
+          try {
+            localStorage.setItem('tokyo_guide_2026_rate', String(exchangeRate));
+          } catch (e) {}
         }
       }
       if (!jpyEl || !hkdEl) return;
@@ -1354,20 +1356,26 @@
       }
     }
 
-    // Render Budget & Checklist Page
     function renderBudgetPage() {
       const confirmedItems = checklist.filter(i => i.group === 'confirmed');
       const todoItems = checklist.filter(i => i.group === 'todo');
       const packingItems = checklist.filter(i => i.group === 'packing');
 
-      const renderGroup = (title, colorClass, list) => `
+      const renderGroup = (title, accentClass, list) => `
         <div class="space-y-2">
-          <h4 class="text-xs font-bold ${colorClass}">${title}</h4>
+          <h4 class="text-xs font-bold uppercase tracking-wider ${accentClass}">${title}</h4>
           <div class="space-y-1.5">
             ${list.map(item => `
-              <label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-hairline bg-washi/70 hover:bg-sand/50 cursor-pointer transition-colors">
-                <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleCheck('${item.id}')" class="mt-0.5 w-4 h-4 rounded accent-[#C8553D] shrink-0" />
-                <span class="text-xs leading-relaxed ${item.done ? 'line-through text-muted' : 'text-ink font-medium'}">${item.text}</span>
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-washi border border-hairline cursor-pointer select-none active:scale-[0.99] transition-transform">
+                <input
+                  type="checkbox"
+                  ${item.done ? 'checked' : ''}
+                  onchange="toggleCheck('${item.id}')"
+                  class="mt-0.5 w-4 h-4 rounded accent-persimmon shrink-0"
+                />
+                <span class="text-xs leading-relaxed ${item.done ? 'line-through text-muted' : 'text-ink font-medium'}">
+                  ${item.text}
+                </span>
               </label>
             `).join('')}
           </div>
@@ -1375,72 +1383,192 @@
       `;
 
       return `
-        <div class="space-y-4 fade-in">
+        <div class="space-y-3.5 fade-in">
+          <!-- Pre-paid & Confirmed Bookings Breakdown (5 Pax Total & Per Person) -->
+          <section class="bg-cardbg rounded-2xl p-4 border-2 border-celadon/40 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-bold tracking-wider text-celadon uppercase">PRE-PAID &amp; BOOKED SUMMARY</span>
+                <h2 class="font-serif text-base font-bold text-ink">已預付／已訂項目明細（Total ＆ Per Person）</h2>
+              </div>
+              <button onclick="copyText('【東京Trip 已訂項目夾錢明細（HKD）】\\n1. 鎌倉王子大酒店：Total $2,689｜$538 / 人\\n2. 京成 Skyliner：Total $540.4｜$109 / 人\\n3. Tokyo Opera City Art Gallery：Total $403.5｜成人 $87.5（4位）/ 學生 $53.5（1位）\\n4. Sushi Yoshikawa Ebisu：Total $3,208｜$642 / 人\\n5. 初台雙展（NTT ICC ＆ Opera City）：學生 $29.2（1位）\\n6. 東京国立博物館：Total $219｜$43 / 人\\n------------------\\n6項總計：HK$7,089.1\\n每位成人小計：HK$1,419.5\\n學生小計：HK$1,414.7')" class="shrink-0 px-2.5 py-1 rounded-lg bg-celadon text-white text-[11px] font-semibold hover:bg-celadon/90 transition-colors">
+                複製對數明細
+              </button>
+            </div>
+
+            <div class="divide-y divide-hairline text-xs">
+              <div class="py-2.5 flex justify-between items-start gap-2">
+                <div>
+                  <p class="font-semibold text-ink">1. 鎌倉王子大酒店</p>
+                  <p class="text-[11px] text-muted mt-0.5">Total: HK$2,689（12/17 2間海景房）</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="font-bold text-celadon">HK$538 / person</p>
+                  <p class="text-[10px] text-muted">Total HK$2,689</p>
+                </div>
+              </div>
+
+              <div class="py-2.5 flex justify-between items-start gap-2">
+                <div>
+                  <p class="font-semibold text-ink">2. 京成 Skyliner</p>
+                  <p class="text-[11px] text-muted mt-0.5">Total: HK$540.4（Day 1 單程車票）</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="font-bold text-celadon">HK$109 / person</p>
+                  <p class="text-[10px] text-muted">Total HK$540.4</p>
+                </div>
+              </div>
+
+              <div class="py-2.5 flex justify-between items-start gap-2">
+                <div>
+                  <p class="font-semibold text-ink">3. Tokyo Opera City Art Gallery</p>
+                  <p class="text-[11px] text-muted mt-0.5">4 Adults (HK$87.5 × 4) + 1 Student (HK$53.5)</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="font-bold text-celadon">Adult HK$87.5｜Student HK$53.5</p>
+                  <p class="text-[10px] text-muted">Total HK$403.5</p>
+                </div>
+              </div>
+
+              <div class="py-2.5 flex justify-between items-start gap-2">
+                <div>
+                  <p class="font-semibold text-ink">4. Sushi Yoshikawa Ebisu</p>
+                  <p class="text-[11px] text-muted mt-0.5">Total: HK$3,208（Day 4 惠比壽晚餐）</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="font-bold text-celadon">HK$642 / person</p>
+                  <p class="text-[10px] text-muted">Total HK$3,208</p>
+                </div>
+              </div>
+
+              <div class="py-2.5 flex justify-between items-start gap-2">
+                <div>
+                  <p class="font-semibold text-ink">5. 初台雙展：NTT ICC ＆ Opera City Art Gallery</p>
+                  <p class="text-[11px] text-muted mt-0.5">1 Student（學生票）</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="font-bold text-celadon">Student HK$29.2</p>
+                  <p class="text-[10px] text-muted">Total HK$29.2</p>
+                </div>
+              </div>
+
+              <div class="py-2.5 flex justify-between items-start gap-2">
+                <div>
+                  <p class="font-semibold text-ink">6. 東京国立博物館</p>
+                  <p class="text-[11px] text-muted mt-0.5">Total: HK$219（Day 3 廣重特展）</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="font-bold text-celadon">HK$43 / person</p>
+                  <p class="text-[10px] text-muted">Total HK$219</p>
+                </div>
+              </div>
+
+              <div class="pt-3 space-y-1 bg-washi/80 -mx-2 px-2.5 py-2 rounded-xl mt-1">
+                <div class="flex justify-between items-center text-xs">
+                  <span class="font-semibold text-muted">以上 6 項合計總額（Grand Total）</span>
+                  <span class="font-bold text-ink">HK$7,089.1</span>
+                </div>
+                <div class="flex justify-between items-center text-xs">
+                  <span class="font-bold text-ink">每位成人小計（4 Adults / each）</span>
+                  <span class="font-serif font-bold text-persimmon text-sm">HK$1,419.5</span>
+                </div>
+                <div class="flex justify-between items-center text-xs">
+                  <span class="font-bold text-ink">學生小計（1 Student）</span>
+                  <span class="font-serif font-bold text-persimmon text-sm">HK$1,414.7</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <!-- Interactive JPY <-> HKD Currency Converter -->
           <section class="bg-cardbg rounded-2xl p-4 border border-hairline shadow-sm space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div>
                 <span class="text-[10px] font-bold tracking-wider text-persimmon uppercase">CURRENCY TOOL</span>
-                <h2 class="font-serif text-base font-bold text-ink">JPY ⇄ HKD Converter</h2>
+                <h3 class="font-serif text-lg font-bold text-ink">JPY ⇄ HKD Converter</h3>
               </div>
-              <div class="flex items-center gap-1 bg-sand px-2 py-1 rounded-lg border border-hairline text-[11px]">
+              <div class="flex items-center gap-1.5 bg-sand px-3 py-1.5 rounded-xl border border-hairline text-xs">
                 <span class="text-muted">100¥ =</span>
-                <input id="rateInput" type="number" step="0.01" value="${(exchangeRate * 100).toFixed(2)}" oninput="updateConverter('rate')" class="w-12 bg-transparent font-bold text-ink text-right focus:outline-none" />
+                <input
+                  id="rateInput"
+                  type="number"
+                  step="0.01"
+                  value="${(exchangeRate * 100).toFixed(2)}"
+                  oninput="updateConverter('rate')"
+                  class="w-12 bg-transparent font-bold text-ink text-right focus:outline-none"
+                />
                 <span class="text-muted">HK$</span>
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-[11px] font-medium text-muted mb-1">JPY (¥)</label>
-                <input id="jpyInput" type="number" inputmode="decimal" value="5000" oninput="updateConverter('jpy')" class="w-full px-3 py-2 rounded-xl border border-hairline bg-washi text-sm font-bold text-ink focus:outline-none focus:border-persimmon" />
+                <label class="block text-xs font-medium text-muted mb-1">JPY (¥)</label>
+                <input
+                  id="jpyInput"
+                  type="number"
+                  inputmode="decimal"
+                  value="5000"
+                  oninput="updateConverter('jpy')"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-hairline bg-washi text-base font-bold text-ink focus:outline-none focus:border-persimmon"
+                />
               </div>
               <div>
-                <label class="block text-[11px] font-medium text-muted mb-1">HKD ($)</label>
-                <input id="hkdInput" type="number" inputmode="decimal" value="${(5000 * exchangeRate).toFixed(1)}" oninput="updateConverter('hkd')" class="w-full px-3 py-2 rounded-xl border border-hairline bg-washi text-sm font-bold text-celadon focus:outline-none focus:border-celadon" />
+                <label class="block text-xs font-medium text-muted mb-1">HKD ($)</label>
+                <input
+                  id="hkdInput"
+                  type="number"
+                  inputmode="decimal"
+                  value="${(5000 * exchangeRate).toFixed(1)}"
+                  oninput="updateConverter('hkd')"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-hairline bg-washi text-base font-bold text-celadon focus:outline-none focus:border-celadon"
+                />
               </div>
             </div>
 
-            <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
               ${[1000, 2500, 5000, 10000, 20000].map(amt => `
-                <button onclick="document.getElementById('jpyInput').value=${amt};updateConverter('jpy');" class="shrink-0 px-2.5 py-1 rounded-lg bg-sand hover:bg-hairline text-[11px] font-medium text-ink">
+                <button
+                  onclick="document.getElementById('jpyInput').value=${amt};updateConverter('jpy');"
+                  class="shrink-0 px-3 py-1.5 rounded-xl bg-sand hover:bg-hairline text-xs font-semibold text-ink transition-colors"
+                >
                   ¥${amt.toLocaleString()}
                 </button>
               `).join('')}
             </div>
           </section>
 
-          <!-- 5-Day Per-Person Budget Table -->
+          <!-- 5-Day Remaining On-Site Per-Person Budget Table -->
           <section class="bg-cardbg rounded-2xl p-4 border border-hairline shadow-sm space-y-3">
             <div>
-              <span class="text-[10px] font-bold tracking-wider text-celadon uppercase">PER PERSON ESTIMATE</span>
-              <h3 class="font-serif text-base font-bold text-ink">5 日每人當地花費預算（未計機票酒店）</h3>
+              <span class="text-[10px] font-bold tracking-wider text-celadon uppercase">ON-SITE PER PERSON ESTIMATE</span>
+              <h3 class="font-serif text-base font-bold text-ink">其餘當地現場花費預估（每人・未計以上已預付項目）</h3>
             </div>
             <div class="divide-y divide-hairline text-xs">
               <div class="py-2.5 flex justify-between items-start gap-2">
                 <div>
-                  <p class="font-semibold text-ink">Transport（含往返機場＆鎌倉一日券）</p>
-                  <p class="text-[11px] text-muted mt-0.5">Day 1 Skyliner (HK$129) + Day 2 鎌倉 JR 及 Enoden (HK$125) + 市區地鐵 + Day 5 7人送機專車均分 (HK$145)</p>
+                  <p class="font-semibold text-ink">其餘交通（鎌倉JR＋江之電＋市區地鐵＋Day 5 送機專車）</p>
+                  <p class="text-[11px] text-muted mt-0.5">Day 2 鎌倉JR及江之電 (HK$125) + 市區地鐵 + Day 5 7人送機專車均分 (HK$145)</p>
                 </div>
-                <span class="font-bold text-ink shrink-0">~HK$520 – 600</span>
+                <span class="font-bold text-ink shrink-0">~HK$390 – 470</span>
               </div>
               <div class="py-2.5 flex justify-between items-start gap-2">
                 <div>
-                  <p class="font-semibold text-ink">Exhibitions &amp; Observatory（美術館＆點燈展望台）</p>
-                  <p class="text-[11px] text-muted mt-0.5">江之島點燈燈塔 (HK$65) + 東博廣重展 (HK$105) + 西洋美術館 (HK$25) + 初台雙展 (HK$110)</p>
+                  <p class="font-semibold text-ink">其餘現場門票（江之島點燈燈塔＋西洋美術館）</p>
+                  <p class="text-[11px] text-muted mt-0.5">江之島點燈展望台 (HK$65) + 國立西洋美術館 (HK$25)</p>
                 </div>
-                <span class="font-bold text-ink shrink-0">~HK$305</span>
+                <span class="font-bold text-ink shrink-0">~HK$90</span>
               </div>
               <div class="py-2.5 flex justify-between items-start gap-2">
                 <div>
-                  <p class="font-semibold text-ink">Dining, Coffee &amp; Snacks（餐飲、咖啡同掃街）</p>
-                  <p class="text-[11px] text-muted mt-0.5">關東煮 + 鎌倉吻仔魚丼 + 豬排山家 + 淺草壽喜燒 + 銀座咖啡＆花山烏冬 + 惠比壽壽司</p>
+                  <p class="font-semibold text-ink">其餘現場餐飲、咖啡同掃街（未計壽司吉川）</p>
+                  <p class="text-[11px] text-muted mt-0.5">關東煮 + Woof Curry + 江之島爐端燒 + 豬排山家 + 大野和牛丼 + 淺草壽喜燒 + 銀座咖啡＆花山烏冬</p>
                 </div>
-                <span class="font-bold text-ink shrink-0">HK$1,850 – 2,500</span>
+                <span class="font-bold text-ink shrink-0">HK$1,350 – 1,900</span>
               </div>
               <div class="pt-3 flex justify-between items-center text-sm">
-                <span class="font-bold text-ink">Total Est. Per Person（未計陶瓷手信）</span>
-                <span class="font-serif font-bold text-persimmon">HK$2,675 – 3,405</span>
+                <span class="font-bold text-ink">當地現場花費預估（未計購物）</span>
+                <span class="font-serif font-bold text-persimmon">HK$1,830 – 2,460</span>
               </div>
             </div>
           </section>
