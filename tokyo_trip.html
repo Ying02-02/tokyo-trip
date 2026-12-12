@@ -140,7 +140,7 @@
     </div>
 
     <!-- Bottom Quick Access Bar -->
-    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-cardbg/95 backdrop-blur-md border-t border-hairline px-1 py-1.5 grid grid-cols-6 text-center">
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-cardbg/95 backdrop-blur-md border-t border-hairline px-1 py-1.5 grid grid-cols-7 text-center">
       <button onclick="switchTab('day1')" id="bnav-day1" class="flex flex-col items-center justify-center py-1 rounded-lg transition-colors text-muted">
         <span class="text-[10px] font-bold">Day 1</span>
         <span class="text-[10px]">抵步</span>
@@ -161,6 +161,10 @@
         <span class="text-[10px] font-bold">Day 5</span>
         <span class="text-[10px]">返程</span>
       </button>
+      <button onclick="switchTab('carryon')" id="bnav-carryon" class="flex flex-col items-center justify-center py-1 rounded-lg transition-colors text-muted">
+        <span class="text-[10px] font-bold">Carry</span>
+        <span class="text-[10px]">行李</span>
+      </button>
       <button onclick="switchTab('budget')" id="bnav-budget" class="flex flex-col items-center justify-center py-1 rounded-lg transition-colors text-muted">
         <span class="text-[10px] font-bold">Budget</span>
         <span class="text-[10px]">清單</span>
@@ -169,13 +173,14 @@
   </div>
 
   <script>
-    // 6 Core Navigation Tabs
+    // 7 Core Navigation Tabs
     const TABS = [
       { id: 'day1', label: 'Day 1 · 抵步' },
       { id: 'day2', label: 'Day 2 · 鎌倉' },
       { id: 'day3', label: 'Day 3 · 上野' },
       { id: 'day4', label: 'Day 4 · 銀座初台' },
       { id: 'day5', label: 'Day 5 · 返程' },
+      { id: 'carryon', label: 'Carry On Checklist' },
       { id: 'budget', label: 'Budget & 清單' }
     ];
 
@@ -737,11 +742,32 @@
       { id: 'p2', group: 'packing', text: '攜帶防風保暖大衣與圍巾（12月鎌倉海邊與江之島傍晚海風較涼）', done: false }
     ];
 
+    // Carry On Checklist Default Data (Must Have / Cloth / Optional)
+    const INITIAL_CARRYON = [
+      { id: 'co_m1', group: 'must', text: 'Passport 護照（確認有效期超過 6 個月）', done: false },
+      { id: 'co_m2', group: 'must', text: '日本上網 SIM Card / eSIM ＆ 換卡針', done: false },
+      { id: 'co_m3', group: 'must', text: '日圓現金（Woof Curry 只收現金）＆ 海外高回贈信用卡', done: false },
+      { id: 'co_m4', group: 'must', text: 'Power Bank 行動電源（必須放 Carry-On 隨身手提，不可託運）＆ 充電線', done: false },
+      { id: 'co_m5', group: 'must', text: 'Visit Japan Web 入境 QR Code 截圖 ＆ 機票／酒店／展覽憑證', done: false },
+      { id: 'co_m6', group: 'must', text: '個人常備藥物（腸胃藥、止痛藥、暈車藥）＆ 紙巾濕紙巾', done: false },
+      { id: 'co_c1', group: 'cloth', text: '防風保暖大衣／羽絨外套（12月東京約 4–12°C，鎌倉海邊風大）', done: false },
+      { id: 'co_c2', group: 'cloth', text: '發熱內衣（Heattech）＆ 針織毛衣／衛衣（方便室內暖氣洋蔥式穿脫）', done: false },
+      { id: 'co_c3', group: 'cloth', text: '舒適防滑步行鞋（每日步行美術館、谷根千與鎌倉坡道）', done: false },
+      { id: 'co_c4', group: 'cloth', text: '圍巾、手套與冷帽（江之島夜間點燈海風保暖必備）', done: false },
+      { id: 'co_c5', group: 'cloth', text: '5 天份貼身衣物、長襪與輕便睡衣', done: false },
+      { id: 'co_o1', group: 'optional', text: '氣泡紙／防撞保護袋（打包鎌倉與合羽橋手作陶瓷放 Carry-On 手提回港）', done: false },
+      { id: 'co_o2', group: 'optional', text: '輕便摺疊購物袋（唐吉訶德、市集與陶瓷街採買備用）', done: false },
+      { id: 'co_o3', group: 'optional', text: '高保濕護手霜、潤唇膏與保濕面膜（日本冬日空氣乾燥）', done: false },
+      { id: 'co_o4', group: 'optional', text: '輕便摺疊晴雨傘 ＆ 暖包（貼式／手握式）', done: false },
+      { id: 'co_o5', group: 'optional', text: '相機、備用電池與記憶卡', done: false }
+    ];
+
     // State
     let currentTab = 'day1';
     let currentFilter = '全部';
     let exchangeRate = 0.05; // 100 JPY = 5.0 HKD
     let checklist = [];
+    let carryOnList = [];
     let activeMap = null;
     let mapMarkers = [];
     let isMapExpanded = false;
@@ -967,12 +993,15 @@
       try {
         const savedList = localStorage.getItem('tokyo_guide_2026_checklist_v5');
         checklist = savedList ? JSON.parse(savedList) : JSON.parse(JSON.stringify(INITIAL_CHECKLIST));
+        const savedCarryOn = localStorage.getItem('tokyo_guide_2026_carryon_v1');
+        carryOnList = savedCarryOn ? JSON.parse(savedCarryOn) : JSON.parse(JSON.stringify(INITIAL_CARRYON));
         const savedRate = localStorage.getItem('tokyo_guide_2026_rate');
         if (savedRate && !isNaN(parseFloat(savedRate))) {
           exchangeRate = parseFloat(savedRate);
         }
       } catch (e) {
         checklist = JSON.parse(JSON.stringify(INITIAL_CHECKLIST));
+        carryOnList = JSON.parse(JSON.stringify(INITIAL_CARRYON));
       }
     }
 
@@ -980,6 +1009,50 @@
       try {
         localStorage.setItem('tokyo_guide_2026_checklist_v5', JSON.stringify(checklist));
       } catch (e) {}
+    }
+
+    function saveCarryOn() {
+      try {
+        localStorage.setItem('tokyo_guide_2026_carryon_v1', JSON.stringify(carryOnList));
+      } catch (e) {}
+    }
+
+    function toggleCarryOn(id) {
+      carryOnList = carryOnList.map(item => item.id === id ? { ...item, done: !item.done } : item);
+      saveCarryOn();
+      renderMain();
+    }
+
+    function addCarryOnItem(event) {
+      event.preventDefault();
+      const inputEl = document.getElementById('newCarryOnText');
+      const groupEl = document.getElementById('newCarryOnGroup');
+      if (!inputEl || !groupEl) return;
+      const text = inputEl.value.trim();
+      if (!text) return;
+      carryOnList.push({
+        id: 'co_custom_' + Date.now(),
+        group: groupEl.value,
+        text: text,
+        done: false,
+        custom: true
+      });
+      saveCarryOn();
+      renderMain();
+      showToast('已加入 Carry On 清單');
+    }
+
+    function deleteCarryOnItem(id) {
+      carryOnList = carryOnList.filter(item => item.id !== id);
+      saveCarryOn();
+      renderMain();
+    }
+
+    function resetCarryOn() {
+      carryOnList = JSON.parse(JSON.stringify(INITIAL_CARRYON));
+      saveCarryOn();
+      renderMain();
+      showToast('已重設 Carry On Checklist');
     }
 
     function toggleCheck(id) {
@@ -1592,6 +1665,129 @@
       `;
     }
 
+    // Render Carry On Checklist Page (Must Have / Cloth / Optional)
+    function renderCarryOnPage() {
+      const mustItems = carryOnList.filter(i => i.group === 'must');
+      const clothItems = carryOnList.filter(i => i.group === 'cloth');
+      const optionalItems = carryOnList.filter(i => i.group === 'optional');
+
+      const totalCount = carryOnList.length;
+      const doneCount = carryOnList.filter(i => i.done).length;
+      const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+
+      const renderCarrySection = (title, subtitle, badgeText, badgeClass, borderClass, list) => `
+        <section class="bg-cardbg rounded-2xl p-4 border ${borderClass} shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-serif text-base font-bold text-ink">${title}</h3>
+              <p class="text-[11px] text-muted">${subtitle}</p>
+            </div>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeClass}">
+              ${badgeText} (${list.filter(i => i.done).length}/${list.length})
+            </span>
+          </div>
+
+          <div class="space-y-1.5 pt-0.5">
+            ${list.map(item => `
+              <div class="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-washi border border-hairline transition-transform active:scale-[0.99]">
+                <label class="flex items-start gap-2.5 flex-1 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    ${item.done ? 'checked' : ''}
+                    onchange="toggleCarryOn('${item.id}')"
+                    class="mt-0.5 w-4 h-4 rounded accent-persimmon shrink-0"
+                  />
+                  <span class="text-xs leading-relaxed ${item.done ? 'line-through text-muted' : 'text-ink font-medium'}">
+                    ${item.text}
+                  </span>
+                </label>
+                ${item.custom ? `
+                  <button onclick="deleteCarryOnItem('${item.id}')" class="text-[11px] text-muted hover:text-persimmon px-1.5 shrink-0" title="刪除">✕</button>
+                ` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+
+      return `
+        <div class="space-y-3.5 fade-in">
+          <!-- Page Header & Packing Progress -->
+          <section class="bg-cardbg rounded-2xl p-4 border border-hairline shadow-sm space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-bold tracking-wider text-persimmon uppercase">TRAVEL PACKING &amp; CABIN BAG</span>
+                <h2 class="font-serif text-base font-bold text-ink mt-0.5">Carry On Checklist（隨身與行李清單）</h2>
+                <p class="text-xs text-muted mt-1">分成 Must Have、Cloth 與 Optional 三大類，勾選狀態自動儲存於手機。</p>
+              </div>
+              <button onclick="resetCarryOn()" class="shrink-0 text-[11px] text-muted underline hover:text-ink">Reset</button>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-semibold">
+                <span class="text-ink">打包完成進度</span>
+                <span class="text-celadon">${doneCount} / ${totalCount} 項（${pct}%）</span>
+              </div>
+              <div class="w-full h-2 bg-sand rounded-full overflow-hidden border border-hairline/60">
+                <div class="h-full bg-celadon transition-all duration-300" style="width: ${pct}%;"></div>
+              </div>
+            </div>
+
+            <!-- Quick Add Custom Item Form -->
+            <form onsubmit="addCarryOnItem(event)" class="pt-1 flex gap-1.5">
+              <select id="newCarryOnGroup" class="px-2.5 py-2 rounded-xl border border-hairline bg-washi text-xs font-semibold text-ink focus:outline-none focus:border-persimmon">
+                <option value="must">Must Have</option>
+                <option value="cloth">Cloth</option>
+                <option value="optional">Optional</option>
+              </select>
+              <input
+                id="newCarryOnText"
+                type="text"
+                placeholder="自訂新增物品（例如：隱形眼鏡）"
+                class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-hairline bg-washi text-xs text-ink focus:outline-none focus:border-persimmon"
+              />
+              <button type="submit" class="shrink-0 px-3 py-2 rounded-xl bg-ink text-washi text-xs font-semibold hover:bg-ink/90 transition-colors">
+                ＋新增
+              </button>
+            </form>
+          </section>
+
+          <!-- 1. Must Have -->
+          ${renderCarrySection(
+            '1. Must Have（隨身必帶）',
+            '證件、SIM 卡、現金、充電寶（必須手提上機）',
+            'MUST HAVE',
+            'bg-persimmon text-white',
+            'border-persimmon/50',
+            mustItems
+          )}
+
+          <!-- 2. Cloth -->
+          ${renderCarrySection(
+            '2. Cloth（冬日衣物穿搭）',
+            '12月東京市區與鎌倉海岸防風保暖配置',
+            'CLOTH',
+            'bg-celadon text-white',
+            'border-celadon/40',
+            clothItems
+          )}
+
+          <!-- 3. Optional -->
+          ${renderCarrySection(
+            '3. Optional（選帶與陶瓷打包）',
+            '防撞氣泡紙（陶瓷手提上機）、保濕與旅遊小物',
+            'OPTIONAL',
+            'bg-sand text-ink border border-hairline',
+            'border-hairline',
+            optionalItems
+          )}
+
+          ${renderDayPagination('carryon')}
+        </div>
+      `;
+    }
+
     function renderMain() {
       const main = document.getElementById('mainContent');
       if (currentTab === 'budget') {
@@ -1600,6 +1796,12 @@
           activeMap = null;
         }
         main.innerHTML = renderBudgetPage();
+      } else if (currentTab === 'carryon') {
+        if (activeMap) {
+          activeMap.remove();
+          activeMap = null;
+        }
+        main.innerHTML = renderCarryOnPage();
       } else {
         main.innerHTML = renderDayPage(currentTab);
         setTimeout(() => initDayLeafletMap(currentTab), 30);
