@@ -186,7 +186,7 @@
 
     // Day-specific Filter Categories
     const DAY_FILTERS = {
-      day2: ['全部', '陶藝與工藝', '美食', '景點與點燈'],
+      day2: ['全部', '陶藝與工藝', '服飾與手作袋', '美食', '景點與點燈'],
       day3: ['全部', '美術館', '陶瓷與老街', '咖啡與美食'],
       day4: ['全部', '展覽與點燈', '精品咖啡', '預約與美食']
     };
@@ -233,18 +233,102 @@
         },
         items: [
           {
-            name: '湯島 おでん こなから 本店',
-            jpName: '湯島 おでん こなから 本店',
-            category: '關東煮首選',
-            hours: '營業時間 18:00 – 22:30（L.O. 22:00）',
+            name: '鶴岡八幡宮 ＆ 小町通商店街（順逛 鎌倉帆布巾）',
+            jpName: '鶴岡八幡宮',
+            category: '景點與點燈',
+            hours: '參拜 06:00 – 20:30 ｜ 鎌倉帆布巾 09:30 – 18:00',
             isFixed: false,
-            badge: '距酒店步行／短程車約 10 分鐘・建議訂位',
-            address: '東京都文京区湯島1-9-6',
-            lat: 35.7024,
-            lng: 139.7679,
-            website: 'https://www.hotpepper.jp/strJ000104206/',
-            price: '約 ¥3,500–¥5,000 / HK$175–HK$250',
-            note: '主打「關西風」清雅鮮甜昆布柴魚高湯關東煮，必點整顆去皮番茄、厚切大根與手工竹輪麩，設有適合 5 人聚餐的桌位。'
+            badge: '古都參拜・小町通原創帆布包',
+            address: '神奈川県鎌倉市雪ノ下2-1-31（鎌倉帆布巾：小町2-8-4）',
+            lat: 35.3260,
+            lng: 139.5564,
+            website: 'https://www.hachimangu.or.jp/',
+            price: '參拜免費｜帆布包約 ¥3,000–¥9,000',
+            note: '沿若宮大路段葛參道參拜鎌倉古都地標，並於小町通順逛在地原創帆布包名店「Shiraho Kamakura（鎌倉帆布巾）」及街頭小吃。'
+          },
+          {
+            name: 'ぎゃらりいおくむら（Gallery Okumura）',
+            jpName: 'ぎゃらりいおくむら',
+            category: '陶藝與工藝',
+            hours: '營業時間 11:00 – 17:00（週一、二公休）',
+            isFixed: false,
+            badge: '1976年創立藝術工藝畫廊',
+            address: '神奈川県鎌倉市雪ノ下2-12-11',
+            lat: 35.3235,
+            lng: 139.5546,
+            website: 'https://gallery-okumura.jp/',
+            price: '免費參觀',
+            note: '位於鶴岡八幡宮參道旁，展售日本現代陶藝作品、日本畫與版畫，作品沉穩雅致。'
+          },
+          {
+            name: 'うつわ祥見（Utsuwa Shoken onari NEAR / Sasuke 本店）',
+            jpName: 'うつわ祥見 onari NEAR',
+            category: '陶藝與工藝',
+            hours: 'onari NEAR 11:00 – 18:00 ｜ Sasuke 本店 12:00 – 18:00',
+            isFixed: false,
+            badge: '日本一線當代陶藝作家手作孤品',
+            address: '神奈川県鎌倉市御成町5-28（Sasuke 本店：佐助1-18-20）',
+            lat: 35.3175,
+            lng: 139.5495,
+            website: 'https://utsuwa-shoken.com/',
+            price: '作家手作器皿約 ¥3,500–¥25,000+',
+            note: '日本當代生活陶藝指標畫廊，代理數十位知名與新銳陶藝家手作孤品，專精粗陶、灰釉與隨使用產生肌理變化的器皿。'
+          },
+          {
+            name: 'moln（御成通二樓器物畫廊）＆ Moyai Kogei（もやい工藝）',
+            jpName: 'moln 鎌倉',
+            category: '陶藝與工藝',
+            hours: 'moln 12:00 – 18:00 ｜ もやい工藝 10:00 – 17:00',
+            isFixed: false,
+            badge: '當代生活器物個展・日本民藝老店',
+            address: '神奈川県鎌倉市御成町13-32 2F（もやい工藝：佐助2-1-10）',
+            lat: 35.3186,
+            lng: 139.5488,
+            website: 'https://www.instagram.com/moln_kamakura/',
+            price: '民藝／作家器皿約 ¥2,500–¥15,000',
+            note: '距 うつわ祥見 onari NEAR 步行僅 2 分鐘。「moln」定期舉辦陶藝、木工與玻璃作家個展；鄰近佐助的「もやい工藝」則網羅小鹿田燒、益子燒與竹編籃等民藝器物。'
+          },
+          {
+            name: 'Kamakura Rhythm ＆ James & Co.（御成通・由比濱通服飾選物）',
+            jpName: 'Kamakura Rhythm',
+            category: '服飾與手作袋',
+            hours: 'Kamakura Rhythm 10:30 – 18:00 ｜ James & Co. 11:00 – 17:00',
+            isFixed: false,
+            badge: '天然棉麻日常服・YAECA / ciota 職人服飾',
+            address: '神奈川県鎌倉市御成町6-1（James & Co.：由比ガ浜1-10-9 2F）',
+            lat: 35.3172,
+            lng: 139.5491,
+            website: 'https://www.instagram.com/kamakura_rhythm/',
+            price: '服飾與生活雜貨約 ¥5,000–¥35,000',
+            note: '「Kamakura Rhythm」就在 うつわ祥見 隔壁，主打天然棉麻與寬鬆日常服；沿路往由比濱通的「James & Co.」精選 YAECA、ciota 等高品質日本職人服裝。'
+          },
+          {
+            name: 'TSUCHIYA KABAN 土屋鞄製造所 鎌倉店 ＆ Slow Kamakura',
+            jpName: '土屋鞄製造所 鎌倉店',
+            category: '服飾與手作袋',
+            hours: '土屋鞄 10:00 – 18:00 ｜ Slow Kamakura 11:00 – 19:00',
+            isFixed: false,
+            badge: '日本國寶級手工皮革包・栃木植鞣革與帆布包',
+            address: '神奈川県鎌倉市由比ガ浜1-10-2（Slow：由比ガ浜2-2-36）',
+            lat: 35.3149,
+            lng: 139.5467,
+            website: 'https://tsuchiya-kaban.jp/pages/kamakura',
+            price: '皮夾／斜背包／托特包約 ¥15,000–¥80,000',
+            note: '兩間日本職人包袋名店皆位於由比濱通沿線。「土屋鞄」木質庭園建築環境極美；「Slow」古民家店鋪則主打栃木植鞣革與倉敷厚磅帆布包。'
+          },
+          {
+            name: '寸松堂（Sunsho-do）＆ MAR（マル）',
+            jpName: '鎌倉彫 寸松堂',
+            category: '陶藝與工藝',
+            hours: '寸松堂 10:00 – 17:30 ｜ MAR 11:00 – 18:00',
+            isFixed: false,
+            badge: '1936年登錄有形文化財・「鎌倉彫」百年老店',
+            address: '神奈川県鎌倉市笹目町5-1',
+            lat: 35.3142,
+            lng: 139.5446,
+            website: 'https://www.trip-kamakura.com/facility/detail.php?id=178',
+            price: '茶托／小皿約 ¥4,000 起',
+            note: '由比濱通上的國家登錄有形文化財木造建築，專營日本遺產傳統漆器木雕工藝「鎌倉彫」，手作雕紋反覆髹漆打磨，旁有高分日系簡約服飾選物店「MAR」。'
           },
           {
             name: '神田 お多幸',
