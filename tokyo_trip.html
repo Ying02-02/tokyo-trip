@@ -1483,6 +1483,100 @@
           <!-- Interactive Route Map & Distances -->
           ${renderDayMapSection(dayKey)}
 
+          <!-- Day 2 Dedicated JR Train Route Diagram (Ueno -> Totsuka/Ofuna -> Kamakura) -->
+          ${dayKey === 'day2' ? `
+            <section class="bg-cardbg rounded-2xl p-4 border-2 border-ink/15 shadow-sm space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-bold tracking-wider text-persimmon uppercase">JR TRAIN ROUTE DIAGRAM</span>
+                  <h3 class="font-serif text-base font-bold text-ink">🚃 上野站 ➔ 鎌倉站 電車路線圖</h3>
+                </div>
+                <span class="shrink-0 px-2.5 py-1 rounded-full bg-sand text-ink border border-hairline text-[11px] font-bold">
+                  Suica 約 ¥950・約 60 分
+                </span>
+              </div>
+
+              <!-- Direct Train Shortcut Tip -->
+              <div class="p-2.5 rounded-xl bg-celadon/10 border border-celadon/30 text-xs text-ink leading-relaxed">
+                <strong class="text-celadon">💡 免轉車秘訣：</strong>在上野站 <strong>7／8 號月台</strong> 若看到目的地寫 <span class="px-1.5 py-0.5 rounded bg-ink text-washi font-bold text-[11px]">逗子</span> 或 <span class="px-1.5 py-0.5 rounded bg-ink text-washi font-bold text-[11px]">久里濱</span> 的班次，會自動直通橫須賀線，<strong>一路坐到底免下車</strong>！若搭往「小田原／熱海／平塚」班次，請按下方於<strong>戶塚或大船</strong>轉車：
+              </div>
+
+              <!-- Visual Vertical Metro-Style Route Map -->
+              <div class="bg-washi rounded-2xl p-3.5 border border-hairline">
+                <!-- Station 1: Ueno -->
+                <div class="flex items-stretch gap-3">
+                  <div class="flex flex-col items-center w-6 shrink-0">
+                    <div class="w-5 h-5 rounded-full bg-ink text-washi text-[10px] font-bold flex items-center justify-center ring-4 ring-orange-500/20">起</div>
+                    <div class="w-1.5 flex-1 bg-gradient-to-b from-orange-500 to-emerald-600 my-0.5 rounded-full"></div>
+                  </div>
+                  <div class="pb-3.5 flex-1">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-serif text-sm font-bold text-ink">JR 上野站（Ueno）</span>
+                      <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-orange-500 text-white">7・8 號月台</span>
+                    </div>
+                    <p class="text-[11px] text-muted mt-0.5">搭乘 <strong class="text-orange-600">🟠🟢 JR 上野東京線（東海道線方向）</strong></p>
+                  </div>
+                </div>
+
+                <!-- Intermediate Major Stops -->
+                <div class="flex items-stretch gap-3">
+                  <div class="flex flex-col items-center w-6 shrink-0">
+                    <div class="w-2.5 h-2.5 rounded-full bg-emerald-600 border-2 border-white shadow-sm mt-1"></div>
+                    <div class="w-1.5 flex-1 bg-gradient-to-b from-emerald-600 to-orange-500 my-0.5 rounded-full"></div>
+                  </div>
+                  <div class="pb-3.5 flex-1">
+                    <p class="text-[11px] font-medium text-muted leading-relaxed">
+                      途經：東京 ➔ 新橋 ➔ 品川 ➔ 川崎 ➔ 橫濱（車程約 45 分）
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Transfer Hub: Totsuka / Ofuna -->
+                <div class="flex items-stretch gap-3">
+                  <div class="flex flex-col items-center w-6 shrink-0">
+                    <div class="w-5 h-5 rounded-full bg-persimmon text-white text-[10px] font-bold flex items-center justify-center ring-4 ring-persimmon/20">轉</div>
+                    <div class="w-1.5 flex-1 bg-gradient-to-b from-blue-600 to-yellow-500 my-0.5 rounded-full"></div>
+                  </div>
+                  <div class="pb-3.5 flex-1 space-y-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-serif text-sm font-bold text-persimmon">戶塚站（Totsuka）或 大船站（Ofuna）</span>
+                    </div>
+                    <div class="p-2 rounded-xl bg-cardbg border border-persimmon/30 text-[11px] space-y-1">
+                      <p class="text-ink">⭐ <strong>最推薦「戶塚站」轉車：</strong>下車走到<strong>對面月台（同月台平行轉乘）</strong>即上橫須賀線，完全不用上落樓梯！</p>
+                      <p class="text-muted">🔄 <strong>大船站轉車：</strong>由東海道線（1–4月台）上天橋轉往橫須賀線（7–8月台）。</p>
+                    </div>
+                    <p class="text-[11px] font-bold text-blue-700">換乘 🔵🟡 JR 橫須賀線（往 逗子／久里濱 方向）</p>
+                  </div>
+                </div>
+
+                <!-- Intermediate Stop: Kita-Kamakura -->
+                <div class="flex items-stretch gap-3">
+                  <div class="flex flex-col items-center w-6 shrink-0">
+                    <div class="w-2.5 h-2.5 rounded-full bg-blue-600 border-2 border-white shadow-sm mt-1"></div>
+                    <div class="w-1.5 flex-1 bg-gradient-to-b from-blue-600 to-yellow-500 my-0.5 rounded-full"></div>
+                  </div>
+                  <div class="pb-3 flex-1">
+                    <p class="text-[11px] text-muted">途經：北鎌倉站（大船上車後僅 2 個站、約 6 分鐘）</p>
+                  </div>
+                </div>
+
+                <!-- Destination: Kamakura -->
+                <div class="flex items-start gap-3">
+                  <div class="flex flex-col items-center w-6 shrink-0">
+                    <div class="w-5 h-5 rounded-full bg-celadon text-white text-[10px] font-bold flex items-center justify-center ring-4 ring-celadon/25">終</div>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-serif text-sm font-bold text-celadon">JR 鎌倉站（Kamakura）</span>
+                      <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-celadon text-white">走西口 West Exit</span>
+                    </div>
+                    <p class="text-[11px] text-ink/85 mt-0.5">出西口步行 2 分鐘即達首站 <strong>「うつわ祥見 onari NEAR」</strong>（旁為江之電售票處）。</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          ` : ''}
+
           <!-- Day 1 Order: Outbound Flight -> Airport Transit -> Hotel Check-in -> Evening Oden -->
           ${dayKey === 'day1' ? `
             ${renderBoardingPass(data.flight)}
