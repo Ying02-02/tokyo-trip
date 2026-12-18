@@ -111,7 +111,7 @@
   <!-- Mobile-First App Container -->
   <div class="app-shell max-w-md mx-auto shadow-xl border-x border-hairline flex flex-col relative">
 
-    <!-- Sticky Top Header & 6-Tab Navigation -->
+    <!-- Sticky Top Header & 7-Tab Navigation -->
     <header class="sticky top-0 z-30 bg-washi/95 backdrop-blur-md border-b border-hairline">
       <div class="px-4 pt-3.5 pb-2 flex items-center justify-between">
         <div>
@@ -124,7 +124,7 @@
         </div>
       </div>
 
-      <!-- 6 Horizontal Scrollable Tabs -->
+      <!-- 7 Horizontal Scrollable Tabs -->
       <nav id="topTabs" class="flex overflow-x-auto no-scrollbar px-3 pb-2.5 gap-1.5" aria-label="Itinerary Tabs">
         <!-- Rendered by JS -->
       </nav>
@@ -188,7 +188,7 @@
     // Day-specific Filter Categories
     const DAY_FILTERS = {
       day2: ['全部', '陶藝與工藝', '服飾與手作袋', '美食', '景點與點燈'],
-      day3: ['全部', '美術館', '陶瓷與老街', '咖啡與美食'],
+      day3: ['全部', '美術館', '陶瓷與老街', '皮靴與選物', '咖啡與美食'],
       day4: ['全部', '展覽與點燈', '精品咖啡', '預約與美食']
     };
 
@@ -562,9 +562,9 @@
       day3: {
         dayNum: 'DAY 3',
         date: '2026年12月18日（週五）',
-        title: '鎌倉退房返上野・豬排山家・上野雙館・谷根千咖啡・合羽橋陶瓷',
-        subtitle: '清晨欣賞七里濱海景與富士山晨光，11:00 前辦理鎌倉王子大酒店 Check-out，採方案 B（經鎌倉站、戶塚同月台轉車）返回上野，接續炸豬排午餐、上野公園雙館、谷根千大正百年咖啡館與合羽橋手作陶瓷採買。',
-        routeBanner: '方案 B：七里濱（江之電）➔ 鎌倉站（JR 橫須賀線）➔ 戶塚同月台轉（JR 上野東京線）➔ 上野站 ➔ 上野雙館 ➔ 谷根千 ➔ 合羽橋',
+        title: '鎌倉退房返上野・豬排山家・上野雙館・谷根千咖啡・合羽橋陶瓷與皮靴試穿',
+        subtitle: '清晨欣賞七里濱海景與富士山晨光，11:00 前辦理鎌倉王子大酒店 Check-out，採方案 B（經鎌倉站、戶塚同月台轉車）返回上野，接續炸豬排午餐、上野公園雙館、谷根千大正百年咖啡館、合羽橋手作陶瓷採買，並順逛上野 Foot Monkey 與淺草 Rolling Dub Trio 試穿皮靴。',
+        routeBanner: '方案 B：七里濱（江之電）➔ 鎌倉站（JR 橫須賀線）➔ 戶塚同月台轉（JR 上野東京線）➔ 上野站 ➔ 上野雙館 ➔ 谷根千 ➔ 合羽橋 ＆ 皮靴試穿',
         hotelCard: {
           type: 'CHECK-OUT 鎌倉酒店退房提醒',
           timeBadge: '12/18 早上 11:00 前必須 Check-out',
@@ -592,6 +592,21 @@
             website: 'https://www.google.com/search?tbm=isch&q=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%E5%B1%B1%E5%AE%B6+%E4%B8%8A%E9%87%8E%E5%BA%97',
             price: '厚切炸豬排定食約 ¥1,000–¥1,500 / HK$50–HK$75',
             note: '高性價比現炸厚切日式炸豬排定食，外酥內嫩、份量十足，12:30 後避開上班族午休尖峰排隊更快入座。'
+          },
+          {
+            name: 'Foot Monkey 上野店（皮靴試穿首選）',
+            jpName: 'Foot Monkey 上野',
+            category: '皮靴與選物',
+            hours: '營業時間 10:00 – 20:00（全日營業）',
+            isFixed: false,
+            badge: '替代 Thursday Boot 首選・紅翼／Wheel Robe／Jalan Sriwijaya',
+            address: '東京都台東区上野6-3-8',
+            mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJk64gnZ-OGGARHY9BlPFjbOM?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
+            lat: 35.7095,
+            lng: 139.7751,
+            website: 'http://footmonkey.jp/',
+            price: '皮靴約 ¥25,000–¥60,000 / HK$1,250–HK$3,000',
+            note: '就在上野御徒町與豬排山家步行 2 分鐘內！集中展售 Red Wing、Wheel Robe、Wolverine、Jalan Sriwijaya 等與 Thursday Boot 風格與價位相近的經典固特異縫製皮靴，尺碼齊全適合現場試穿。'
           },
           {
             name: '東京國立博物館',
@@ -649,6 +664,21 @@
             website: 'https://www.dengama.jp/',
             price: '視個人器皿採購預算',
             note: '重點逛和風陶器專賣店「田窯」與「風和里」，選購美濃燒、有田燒、九谷燒手作茶碗與清酒杯（結帳可請店員免費加包防撞氣泡紙）。'
+          },
+          {
+            name: 'THE BOOTS SHOP（Rolling Dub Trio 淺草旗艦店）',
+            jpName: 'THE BOOTS SHOP 浅草',
+            category: '皮靴與選物',
+            hours: '週四、五 15:00 – 19:00（週六、日 13:00 – 19:00）',
+            isFixed: false,
+            badge: '日本頂級手工皮靴名廠・逛完合羽橋順路',
+            address: '東京都台東区花川戸2-2-6',
+            mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ4eB9u8OOGGARvrex0oxzfOc?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
+            lat: 35.7145,
+            lng: 139.7988,
+            website: 'https://thebootsshoponline.com/',
+            price: '日本職人手工皮靴約 ¥70,000–¥100,000+',
+            note: '由淺草知名手工製靴品牌 Rolling Dub Trio 直營的旗艦店，距合羽橋道具街車程僅約 5 分鐘。週五 15:00 開門營業，店內質感極佳，適合鑑賞與試穿日本製高品質皮靴。'
           },
           {
             name: '秋葉原電器動漫街夜逛',
