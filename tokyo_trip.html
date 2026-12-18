@@ -563,8 +563,8 @@
         dayNum: 'DAY 3',
         date: '2026年12月18日（週五）',
         title: '鎌倉退房返上野・豬排山家・上野雙館・谷根千咖啡・合羽橋陶瓷',
-        subtitle: '清晨欣賞七里濱海景與富士山晨光，11:00 前辦理鎌倉王子大酒店 Check-out 乘車返回上野，接續炸豬排午餐、上野公園雙館、谷根千大正百年咖啡館與合羽橋手作陶瓷採買。',
-        routeBanner: '七里濱（江之電）➔ 鎌倉站（JR 上野東京線直達上野，約 60 分鐘）➔ 上野雙館 ➔ 谷根千 ➔ 合羽橋道具街 ➔ 秋葉原',
+        subtitle: '清晨欣賞七里濱海景與富士山晨光，11:00 前辦理鎌倉王子大酒店 Check-out，採方案 B（經鎌倉站、戶塚同月台轉車）返回上野，接續炸豬排午餐、上野公園雙館、谷根千大正百年咖啡館與合羽橋手作陶瓷採買。',
+        routeBanner: '方案 B：七里濱（江之電）➔ 鎌倉站（JR 橫須賀線）➔ 戶塚同月台轉（JR 上野東京線）➔ 上野站 ➔ 上野雙館 ➔ 谷根千 ➔ 合羽橋',
         hotelCard: {
           type: 'CHECK-OUT 鎌倉酒店退房提醒',
           timeBadge: '12/18 早上 11:00 前必須 Check-out',
@@ -575,7 +575,7 @@
           lat: 35.3049,
           lng: 139.5122,
           website: 'https://www.princehotels.co.jp/kamakura/',
-          rooms: '2 間客房於 11:00 前完成退房（退房後由七里ヶ浜駅搭江之電至鎌倉轉 JR 直達上野）',
+          rooms: '2 間客房於 11:00 前完成退房（退房後採方案 B 經鎌倉站轉 JR 回上野）',
           note: '若想趕 11:30 第一輪豬排山家，建議約 10:00 退房出發；若享受海景早餐至 11:00 準時 Check-out，約 12:15 抵上野寄存行李後直接吃午市（15:00 截單）亦十分從容。'
         },
         items: [
@@ -962,7 +962,7 @@
         }
       } else if (dayKey === 'day3') {
         if (data.hotelCard && data.hotelCard.lat) {
-          points.push({ label: '退', name: '鎌倉王子大酒店（11:00 前退房）', lat: data.hotelCard.lat, lng: data.hotelCard.lng, type: 'hotel', note: '搭江之電轉 JR 上野東京線約 60 分鐘返上野' });
+          points.push({ label: '退', name: '鎌倉王子大酒店（11:00 前退房）', lat: data.hotelCard.lat, lng: data.hotelCard.lng, type: 'hotel', note: '搭江之電至鎌倉站轉 JR 回上野（方案 B）' });
         }
         (data.items || []).forEach((it, idx) => {
           if (it.lat && it.lng) {
@@ -1661,6 +1661,90 @@
                       <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-celadon text-white">走西口 West Exit</span>
                     </div>
                     <p class="text-[11px] text-ink/85 mt-0.5">出西口步行 2 分鐘即達首站 <strong>「うつわ祥見 onari NEAR」</strong>（旁為江之電售票處）。</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          ` : ''}
+
+          <!-- Day 3 Dedicated Return Route Diagram (Option B: Kamakura Prince Hotel -> Kamakura -> Totsuka -> Ueno) -->
+          ${dayKey === 'day3' ? `
+            <section class="bg-cardbg rounded-2xl p-4 border-2 border-ink/15 shadow-sm space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-bold tracking-wider text-persimmon uppercase">RETURN TRAIN ROUTE · OPTION B</span>
+                  <h3 class="font-serif text-base font-bold text-ink">🚃 鎌倉王子大酒店 ➔ 返回上野（方案 B）</h3>
+                </div>
+                <span class="shrink-0 px-2.5 py-1 rounded-full bg-sand text-ink border border-hairline text-[11px] font-bold">
+                  約 ¥1,210・約 75–85 分
+                </span>
+              </div>
+
+              <div class="bg-washi rounded-2xl p-3.5 border border-hairline">
+                <!-- Step 1: Hotel to Shichirigahama -->
+                <div class="flex items-stretch gap-3">
+                  <div class="flex flex-col items-center w-6 shrink-0">
+                    <div class="w-5 h-5 rounded-full bg-celadon text-white text-[10px] font-bold flex items-center justify-center ring-4 ring-celadon/20">起</div>
+                    <div class="w-1.5 flex-1 bg-gradient-to-b from-celadon to-emerald-600 my-0.5 rounded-full"></div>
+                  </div>
+                  <div class="pb-3.5 flex-1">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-serif text-sm font-bold text-ink">鎌倉王子大酒店 ➔ 七里ヶ浜駅</span>
+                      <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-celadon text-white">免搬行李落山</span>
+                    </div>
+                    <p class="text-[11px] text-muted mt-0.5">搭 <strong>酒店免費接駁巴士</strong>（約 2–3 分）或走 <strong>宴會廳斜行電梯</strong> 直落車站。</p>
+                  </div>
+                </div>
+
+                <!-- Step 2: Enoden to Kamakura -->
+                <div class="flex items-stretch gap-3">
+                  <div class="flex flex-col items-center w-6 shrink-0">
+                    <div class="w-2.5 h-2.5 rounded-full bg-emerald-600 border-2 border-white shadow-sm mt-1"></div>
+                    <div class="w-1.5 flex-1 bg-emerald-600 my-0.5 rounded-full"></div>
+                  </div>
+                  <div class="pb-3.5 flex-1">
+                    <p class="text-[11px] font-bold text-emerald-700">🟢 江之電（往 鎌倉 方向）</p>
+                    <p class="text-[11px] text-muted">約 15 分鐘・車資約 ¥260（拍 Suica）</p>
+                  </div>
+                </div>
+
+                <!-- Step 3: Kamakura Transfer -->
+                <div class="flex items-stretch gap-3">
+                  <div class="flex flex-col items-center w-6 shrink-0">
+                    <div class="w-5 h-5 rounded-full bg-persimmon text-white text-[10px] font-bold flex items-center justify-center ring-4 ring-persimmon/20">轉</div>
+                    <div class="w-1.5 flex-1 bg-gradient-to-b from-blue-600 to-yellow-500 my-0.5 rounded-full"></div>
+                  </div>
+                  <div class="pb-3.5 flex-1">
+                    <span class="font-serif text-sm font-bold text-ink">鎌倉站（Kamakura）</span>
+                    <p class="text-[11px] font-bold text-blue-700 mt-0.5">轉乘 🔵🟡 JR 橫須賀線（往 東京／千葉 方向）</p>
+                    <p class="text-[11px] text-muted">經北鎌倉、大船，坐到戶塚站落車。</p>
+                  </div>
+                </div>
+
+                <!-- Step 4: Totsuka Same-Platform Transfer -->
+                <div class="flex items-stretch gap-3">
+                  <div class="flex flex-col items-center w-6 shrink-0">
+                    <div class="w-5 h-5 rounded-full bg-persimmon text-white text-[10px] font-bold flex items-center justify-center ring-4 ring-persimmon/20">轉</div>
+                    <div class="w-1.5 flex-1 bg-gradient-to-b from-orange-500 to-emerald-600 my-0.5 rounded-full"></div>
+                  </div>
+                  <div class="pb-3.5 flex-1 space-y-1">
+                    <span class="font-serif text-sm font-bold text-persimmon">戶塚站（Totsuka）</span>
+                    <div class="p-2 rounded-xl bg-cardbg border border-persimmon/30 text-[11px] text-ink">
+                      ⭐ <strong>同月台平行轉乘：</strong>下車走到<strong>對面月台</strong>即可直接上車，<strong>完全免上落樓梯</strong>！
+                    </div>
+                    <p class="text-[11px] font-bold text-orange-600">換乘 🟠🟢 JR 上野東京線（往 上野／宇都宮／高崎 方向）</p>
+                    <p class="text-[11px] text-muted">途經橫濱、川崎、品川、新橋、東京（JR 段合共約 60 分鐘、約 ¥950）。</p>
+                  </div>
+                </div>
+
+                <!-- Step 5: Ueno -->
+                <div class="flex items-start gap-3">
+                  <div class="flex flex-col items-center w-6 shrink-0">
+                    <div class="w-5 h-5 rounded-full bg-ink text-washi text-[10px] font-bold flex items-center justify-center ring-4 ring-ink/15">終</div>
+                  </div>
+                  <div class="flex-1">
+                    <span class="font-serif text-sm font-bold text-ink">JR 上野站（Ueno）</span>
+                    <p class="text-[11px] text-ink/85 mt-0.5">步行約 10–12 分鐘回<strong>上野御徒町曼迪高級酒店</strong>寄存行李（或轉 🟢 山手線 1 站至御徒町站再步行 5 分鐘）。</p>
                   </div>
                 </div>
               </div>
