@@ -179,7 +179,7 @@
       { id: 'day1', label: 'Day 1 · 抵步' },
       { id: 'day2', label: 'Day 2 · 鎌倉' },
       { id: 'day3', label: 'Day 3 · 上野' },
-      { id: 'day4', label: 'Day 4 · 銀座初台' },
+      { id: 'day4', label: 'Day 4 · 上野初台' },
       { id: 'day5', label: 'Day 5 · 返程' },
       { id: 'carryon', label: 'Carry On Checklist' },
       { id: 'budget', label: 'Budget & 清單' }
@@ -189,7 +189,7 @@
     const DAY_FILTERS = {
       day2: ['全部', '陶藝與工藝', '服飾與手作袋', '美食', '景點與點燈'],
       day3: ['全部', '美術館', '陶瓷與老街', '皮靴與選物', '咖啡與美食'],
-      day4: ['全部', '展覽與點燈', '精品咖啡', '靴子與購物', '預約與美食']
+      day4: ['全部', '上野咖啡豆', '上野鞋店', '展覽與點燈', '預約與美食']
     };
 
     // Itinerary Data Store (Opening hours focused, fixed times only for flights & confirmed restaurant bookings)
@@ -529,20 +529,6 @@
             note: '看完點燈後仍營業的兩處好去處：島上岩屋方向的「LOCALS ONLY」主打江之島原創海岸衝浪服飾；弁天橋對岸二樓的「Windera」則適合夜賞海景小酌一杯。'
           },
           {
-            name: '江之島 ＆ 冬季點燈「湘南の宝石」',
-            jpName: '江の島サムエル・コッキング苑',
-            category: '景點與點燈',
-            hours: '夜間點燈 17:00 – 20:00（19:30 最後入場）',
-            isFixed: false,
-            badge: '關東三大冬季燈飾・藍紫色水晶光海',
-            address: '神奈川県藤沢市江の島2-3-28',
-            lat: 35.2996,
-            lng: 139.4785,
-            website: 'https://www.google.com/search?tbm=isch&q=%E6%B1%9F%E3%81%AE%E5%B3%B6+%E6%B9%98%E5%8D%97%E3%81%AE%E5%AE%9D%E7%9F%B3',
-            price: '約 ¥500–¥1,300 / HK$25–HK$65（植物園＋燈塔）',
-            note: '建議善用戶外付費手扶梯 Escar 省力登頂，置身 Samuel Cocking 植物園與 Sea Candle 展望燈塔的璀璨光海。賞燈後下山即可在江之島享用炭烤海鮮晚餐，再搭江之電回七里濱酒店。'
-          },
-          {
             name: 'しらすト海鮮炉端居酒屋 はまさき村 江ノ島店',
             jpName: 'しらすト海鮮炉端居酒屋 はまさき村 江ノ島店',
             category: '美食',
@@ -729,9 +715,9 @@
       day4: {
         dayNum: 'DAY 4',
         date: '2026年12月19日（週六）',
-        title: '淺草羽子板市・銀座咖啡＆和牛壽喜燒・花山烏冬・初台藝廊・惠比壽點燈與壽司',
-        subtitle: '上午體驗淺草寺歲末羽子板市，隨後前往銀座朝聖盆栽咖啡、淺焙手沖、和牛壽喜燒「極〜GOKU〜 Ginza 1st」與花山烏冬，接續初台 Tokyo Opera City Art Gallery 與惠比壽聖誕點燈、江戶前壽司饗宴（原 NTT ICC 已取消）。',
-        routeBanner: '淺草 ➔ 銀座線/淺草線赴銀座 ➔ 丸之內線轉京王新線赴初台 ➔ JR 山手線赴惠比壽',
+        title: '淺草羽子板市・上野咖啡豆＆鞋店・初台藝廊・惠比壽點燈與預約 Omakase',
+        subtitle: '已移除所有銀座與澀谷店鋪。上午體驗淺草寺歲末羽子板市，下午集中在上野採買自家烘焙咖啡豆與試穿鞋款，隨後前往初台 Tokyo Opera City Art Gallery 與惠比壽花園廣場聖誕點燈，晚間享用已預約 20:30 的「Sushi Yoshikawa Ebisu」Omakase。',
+        routeBanner: '淺草 ➔ 上野（咖啡豆與鞋店）➔ 初台（Tokyo Opera City 3F）➔ JR 山手線赴惠比壽（點燈＋20:30 Omakase）',
         items: [
           {
             name: '淺草寺「羽子板市」歲末開運市集',
@@ -748,61 +734,124 @@
             note: '把握 12/19 最後一天江戶歲末開運市集，觀賞歌舞伎立體羽子板與拍手祈福儀式；順吃花月堂菠蘿麵包、淺草メンチ炸肉餅與壽々喜園濃抹茶冰。'
           },
           {
-            name: 'BONGENCOFFEE Tokyo Ginza',
-            jpName: 'BONGENCOFFEE Tokyo Ginza',
-            category: '精品咖啡',
-            hours: '營業時間 10:00 – 17:00',
+            name: 'coffee murasaki（上野自家烘焙咖啡豆）',
+            jpName: 'coffee murasaki',
+            category: '上野咖啡豆',
+            hours: '營業時間 09:00 – 17:00（週六營業）',
             isFixed: false,
-            badge: '日式松樹盆栽極簡空間',
-            address: '東京都中央区銀座2-16-3',
-            lat: 35.6716,
-            lng: 139.7702,
-            website: 'https://ginza-bongen.jp/',
-            price: '約 ¥800–¥1,500 / HK$40–HK$75',
-            note: '純白原木空間中央擺放蒼勁日本松樹盆栽，將茶道美學融入精品咖啡，推薦濃厚「盆栽拿鐵」與宇治抹茶拿鐵。'
+            badge: 'Google 4.9 分（980+ 評價）・精品單品豆推薦',
+            address: '東京都台東区上野7-14-6',
+            mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJuekSGEyPGGARVVUQxsMV44s?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
+            lat: 35.7155,
+            lng: 139.7788,
+            website: 'https://shop.murasaki.jp/detail/397/',
+            price: '咖啡豆／手沖飲品依豆種而定',
+            note: '位於 JR 上野站旁（入谷口步行約 4 分鐘），Google 4.9 超高分精品烘焙店，專售新鮮烘焙單品咖啡豆與手沖，適合帶回香港。'
           },
           {
-            name: 'GLITCH COFFEE GINZA',
-            jpName: 'GLITCH COFFEE GINZA',
-            category: '精品咖啡',
-            hours: '營業時間 09:00 – 18:00',
+            name: 'Social Good Roasters（ecute 上野店）',
+            jpName: 'Social Good Roasters',
+            category: '上野咖啡豆',
+            hours: '週六營業時間 08:00 – 21:00',
             isFixed: false,
-            badge: '聞香挑選稀有莊園淺焙手沖',
-            address: '東京都中央区銀座4-14-8 VORT銀座イーストIII 1F',
-            lat: 35.6693,
-            lng: 139.7689,
-            website: 'https://glitchcoffee.com/',
-            price: '約 ¥900–¥1,600 / HK$45–HK$80',
-            note: '距東銀座站與花山烏冬步行僅數分鐘，吧台陳列數十款稀有莊園豆供逐一聞香挑選，咖啡師一對一解說花果風味。'
+            badge: 'Google 4.8 分・JR 上野站內 3F・買豆免繞路',
+            address: '東京都台東区上野7-1-1 JR上野站 ecute 上野 改札内3F',
+            mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJh_BZYQCPGGARozn724JasvM?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
+            lat: 35.7138,
+            lng: 139.7773,
+            website: 'https://sgroasters.jp/',
+            price: '咖啡豆／濾掛包／外帶咖啡',
+            note: '直接位於 JR 上野站剪票口內 3F，提供自家烘焙配方與單品咖啡豆、濾掛咖啡包，搭車去初台或惠比壽前順手買超方便。'
           },
           {
-            name: 'WAGYU SUKIYAKI 極〜GOKU〜 Ginza 1st',
-            jpName: 'WAGYU SUKIYAKI 極〜GOKU〜 Ginza 1st',
-            category: '預約與美食',
-            hours: '營業時間 10:00 – 22:00（週六全日營業）',
+            name: 'The Coffee Bean（阿美橫丁老字號咖啡豆專賣店）',
+            jpName: 'The Coffee Bean 上野',
+            category: '上野咖啡豆',
+            hours: '週六營業時間 11:00 – 18:30（週三公休）',
             isFixed: false,
-            badge: '銀座和牛壽喜燒首選・Google 4.9 分（替代已取消的淺草 Mo-Mo-Paradise）',
-            address: '東京都中央区銀座8-2-14 1F',
-            mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJWS0HSLWLGGARXHJ_ciZp4Vs?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
-            lat: 35.6708,
-            lng: 139.7595,
-            website: 'https://www.google.com/search?tbm=isch&q=WAGYU+SUKIYAKI+%E6%A5%B5+GOKU+Ginza+1st',
-            price: '視套餐而定（建議提前預約 5 位）',
-            note: '超高評價銀座黑毛和牛壽喜燒專門店，主打高品質和牛與專人桌邊服務。已取代原已取消的淺草 Mo-Mo-Paradise 11:30 預約。'
+            badge: 'Google 4.5 分・阿美橫丁周邊',
+            address: '東京都台東区上野4-6-13',
+            mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ-ZLmkJ-OGGARfYd17ZZonR0?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
+            lat: 35.7094,
+            lng: 139.7745,
+            website: 'http://www.ameyoko.net/shop/146',
+            price: '多款中深焙／單品咖啡豆',
+            note: '位於上野阿美橫丁與鞋店聚集區旁，挑選完鞋子就能順路買咖啡豆，品項多元且價格實惠。'
           },
           {
-            name: '五代目花山烏冬 銀座店',
-            jpName: '五代目 花山うどん 銀座店',
-            category: '預約與美食',
-            hours: '午市營業時間 11:00 – 15:30 左右售完截單',
+            name: 'Coffee by Jalana（上野深夜咖啡豆與選物）',
+            jpName: 'Coffee by Jalana',
+            category: '上野咖啡豆',
+            hours: '週六營業時間 11:00 – 24:00',
             isFixed: false,
-            badge: '建議 14:15 前排隊・招牌「鬼ひも川」寬烏冬',
-            address: '東京都中央区銀座3-14-13',
-            lat: 35.6701,
-            lng: 139.7695,
-            website: 'https://www.hanayamaudon.co.jp/ginza/',
-            price: '約 ¥1,500–¥2,200 / HK$75–HK$110',
-            note: '品嚐寬度達 5 公分的招牌超寬扁冷／熱烏冬，滑溜彈牙。建議單點烏冬保留胃口迎接晚上壽司大餐。'
+            badge: 'Google 4.6 分・營業至午夜',
+            address: '東京都台東区上野6-10-1',
+            mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJs6V_Zb-PGGARLvtCEv8EFYo?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
+            lat: 35.7098,
+            lng: 139.7752,
+            website: 'https://www.jalana-web.com/c/brand/br-c/coffeebyjalana',
+            price: '精品咖啡／烘焙豆',
+            note: '由阿美橫丁老字號美式選物店 Jalana 經營，週六開到半夜 12 點，氣氛放鬆好逛。'
+          },
+          {
+            name: 'Foot Monkey 上野店（皮靴專門店）',
+            jpName: 'Foot Monkey 上野',
+            category: '上野鞋店',
+            hours: '營業時間 10:00 – 20:00（全日營業）',
+            isFixed: false,
+            badge: '經典固特異皮靴・Red Wing / Wheel Robe / Jalan Sriwijaya',
+            address: '東京都台東区上野6-3-8',
+            mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJk64gnZ-OGGARHY9BlPFjbOM?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
+            lat: 35.7095,
+            lng: 139.7751,
+            website: 'http://footmonkey.jp/',
+            price: '皮靴約 ¥25,000–¥60,000（偶有 ¥18,000–¥25,000 折扣款）',
+            note: '就在上野御徒町核心區，集中展售 Red Wing、Wheel Robe、Wolverine、Jalan Sriwijaya 等經典皮靴，尺碼齊全適合現場試穿。'
+          },
+          {
+            name: 'ABC-MART Ueno（上野 6 丁目）',
+            jpName: 'ABC-MART Ueno',
+            category: '上野鞋店',
+            hours: '營業時間 11:00 – 20:00（全日營業）',
+            isFixed: false,
+            badge: '平價靴款・HARUTA / HAWKINS / Dr. Martens 折扣款',
+            address: '東京都台東区上野6-2-7',
+            mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ26xheJ-OGGAR50Wmn_8N478?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
+            lat: 35.7091,
+            lng: 139.7748,
+            website: 'http://www.abc-mart.com/',
+            price: '約 ¥8,000–¥25,000（滿 ¥5,000 未稅可享 10% 免稅）',
+            note: '位於 Foot Monkey 步行 1 分鐘旁，想找預算約 ¥22,000 左右或更親民的日常靴款與球鞋可直接入內試穿，記得帶護照辦理免稅。'
+          },
+          {
+            name: 'Ikedaya Shoes（池田屋鞋店）',
+            jpName: 'Ikedaya Shoes',
+            category: '上野鞋店',
+            hours: '營業時間 11:00 – 19:30（全日營業）',
+            isFixed: false,
+            badge: 'Google 4.2 分・阿美橫丁老字號鞋店',
+            address: '東京都台東区上野4-5-2',
+            mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ74VhxKOPGGARSJJdKqG7dU4?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
+            lat: 35.7089,
+            lng: 139.7743,
+            website: 'http://www.ikedaya-shoes.co.jp/',
+            price: '各類人氣品牌球鞋與休閒鞋',
+            note: '就在豬排山家對面，評價很好的老字號鞋店，主打各款人氣品牌球鞋與日常舒適鞋款。'
+          },
+          {
+            name: 'ACE Shoes PARCO_ya Ueno Shop（3F）',
+            jpName: 'ACE Shoes PARCO_ya上野',
+            category: '上野鞋店',
+            hours: '營業時間 10:00 – 20:00（全日營業）',
+            isFixed: false,
+            badge: '上野 PARCO_ya 商場內・好逛舒適',
+            address: '東京都台東区上野3-24-6 フロンティアタワー 3F',
+            mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJT2iMBKCOGGAR1KioWnfGRXM?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
+            lat: 35.7073,
+            lng: 139.7736,
+            website: 'https://aceshoes.jp/shoplist/',
+            price: '潮流休閒鞋與男女鞋款',
+            note: '位於御徒町站旁 PARCO_ya 3 樓，逛完街可順便逛商場，室內暖氣舒適好試穿。'
           },
           {
             name: 'Tokyo Opera City Art Gallery（3F）',
@@ -817,49 +866,7 @@
             lng: 139.6869,
             website: 'https://www.operacity.jp/ag/',
             price: '已預付：成人 HK$87.5（4位）/ 學生 HK$53.5（1位）',
-            note: '銀座搭丸之內線轉京王新線直達初台站（約 25 分）。因原訂 4F NTT ICC 已取消，現在時間更充裕，只需專心欣賞 3F 的當代空間與視覺藝術特展（開館至 19:00）。'
-          },
-          {
-            name: 'Diana Ginza（ダイアナ 銀座本店・2way 靴首選）',
-            jpName: 'ダイアナ 銀座本店',
-            category: '靴子與購物',
-            hours: '營業時間 11:00 – 20:00（週六正常營業）',
-            isFixed: false,
-            badge: '預算 ~HK$1,000 首推・可享 10% 免稅',
-            address: '東京都中央区銀座6-9-6',
-            lat: 35.6701,
-            lng: 139.7634,
-            website: 'https://www.dianashoes.com/',
-            price: '冬季折扣 / artemis by DIANA 約 ¥12,650–¥22,000（HK$630–HK$1,100）',
-            note: '位於銀座 6 丁目，主打修腳型的日系 2way 兩穿短靴與切爾西靴。隔壁即為高質感真皮老店 Ginza Kanematsu（銀座かねまつ，約 ¥35,000–¥48,000），可一併試穿比較。結帳記得帶護照享免稅。'
-          },
-          {
-            name: 'ABC-MART GRAND STAGE Ginza ＆ 銀座ワシントン',
-            jpName: 'ABC-MART GRAND STAGE 銀座店',
-            category: '靴子與購物',
-            hours: 'ABC-MART 11:00–20:30 ｜ Washington 11:00–20:00',
-            isFixed: false,
-            badge: '距 BONGENCOFFEE 最近・平價休閒至入門真皮靴',
-            address: '東京都中央区銀座2-3-7（Washington：銀座5-7-7 B1F）',
-            lat: 35.6738,
-            lng: 139.7654,
-            website: 'https://gs.abc-mart.net/',
-            price: 'ABC-MART 約 ¥8,000–¥18,000｜Washington 約 ¥19,800–¥33,000',
-            note: 'ABC-MART 位於銀座 2 丁目（近伊東屋與咖啡店），適合找平價 2way 雪靴與冬季短靴；若想看男女款真皮或晴雨兩用靴，可順逛銀座 5 丁目的 Washington（銀座ワシントン）。'
-          },
-          {
-            name: '澀谷順路補逛：SHIBUYA109 / ORiental TRaffic（選配）',
-            jpName: 'SHIBUYA109',
-            category: '靴子與購物',
-            hours: '多數商場營業至 21:00',
-            isFixed: false,
-            badge: '距惠比壽僅 1 個山手線站・平價潮流 2way 靴最多',
-            address: '東京都渋谷区道玄坂2-29-1',
-            lat: 35.6595,
-            lng: 139.6987,
-            website: 'https://www.shibuya109.jp/',
-            price: '約 ¥8,000–¥16,000 / HK$400–HK$800',
-            note: '若下午在銀座沒挑到合適款式，傍晚前往惠比壽吃 20:30 壽司吉川前，可先在澀谷下車補逛 SHIBUYA109、PARCO 或 ORiental TRaffic，年輕潮流款與厚底 2way 靴選擇最密集。'
+            note: '上野出發搭電車至初台站直達（約 30–35 分）。因原訂 4F NTT ICC 已取消，現在時間更充裕，只需專心欣賞 3F 的當代空間與視覺藝術特展（開館至 19:00）。'
           },
           {
             name: '惠比壽花園廣場 冬季點燈',
@@ -876,18 +883,18 @@
             note: '初台搭京王新線至新宿轉 JR 山手線直達惠比壽站（約 20 分），欣賞世界最大級 Baccarat 巴卡拉水晶吊燈與聖誕廣場燈飾。'
           },
           {
-            name: 'Sushi Yoshikawa Ebisu（惠比壽 壽司吉川）',
+            name: 'Sushi Yoshikawa Ebisu（惠比壽 壽司吉川・Omakase）',
             jpName: '鮨よしかわ 恵比寿',
             category: '預約與美食',
             hours: '【已預約 20:30】營業時間 17:00 – 23:00',
             isFixed: true,
-            badge: '已確認預約 20:30（5位成人）',
+            badge: '已確認預約 20:30 Omakase（5位成人）',
             address: '東京都渋谷区恵比寿1-6-3 ゼネラル恵比寿イースト 1F',
             lat: 35.6476,
             lng: 139.7113,
             website: 'https://sushi-yoshikawa.jp/ebisu/',
-            price: '約 ¥8,000–¥12,000 / HK$400–HK$600',
-            note: '距惠比壽站步行約 3 分鐘，享用創意江戶前壽司與招牌豪華海鮮卷物晚餐，為東京之旅畫下完美句點。'
+            price: '已預付：Total HK$3,208（HK$642 / person）',
+            note: '距惠比壽站步行約 3 分鐘，享用創意江戶前壽司與招牌豪華海鮮卷物 Omakase 晚餐，為東京之旅畫下完美句點。'
           }
         ]
       },
@@ -941,9 +948,8 @@
       { id: 'c_sky', group: 'confirmed', text: '【已預約】Day 1 (12/16) 京成 Skyliner 單程票（成田 T1 ➔ 京成上野｜5位成人）', done: true },
       { id: 'c0', group: 'confirmed', text: '【已預約】Day 2 (12/17) 鎌倉王子大酒店（2間海景房｜15:00 Check-in / 12/18 11:00 Check-out）', done: true },
       { id: 'c1', group: 'confirmed', text: '【已預約】Day 3 (12/18) 東京國立博物館「歌川廣重特展」門票', done: true },
-      { id: 'c2', group: 'todo', text: '【待確認】Day 4 (12/19) 改去銀座 WAGYU SUKIYAKI 極〜GOKU〜 Ginza 1st（原淺草 Mo-Mo-Paradise 已取消）', done: false },
       { id: 'c3', group: 'confirmed', text: '【已預約】Day 4 (12/19) Tokyo Opera City Art Gallery（3F｜11:00–19:00；原 NTT ICC 已取消）', done: true },
-      { id: 'c4', group: 'confirmed', text: '【已預約】Day 4 (12/19) 20:30 Sushi Yoshikawa Ebisu 惠比壽（5位成人）', done: true },
+      { id: 'c4', group: 'confirmed', text: '【已預約】Day 4 (12/19) 20:30 Sushi Yoshikawa Ebisu 惠比壽 Omakase（5位成人）', done: true },
       { id: 't2', group: 'todo', text: '預訂 Day 1 (12/16) 晚間 湯島 おでん こなから 本店（5位）', done: false },
       { id: 't5', group: 'todo', text: '預約 Day 5 (12/20) 06:00 上野酒店 ➔ 成田 T1 7人座機場送機專車', done: false },
       { id: 'p1', group: 'packing', text: '攜帶氣泡紙／防撞袋（妥善包裝鎌倉與合羽橋手作陶瓷手提上機）', done: false },
@@ -1074,7 +1080,6 @@
       const points = getDayMapPoints(dayKey);
       if (!points.length) return '';
 
-      // Calculate consecutive segments
       const segments = [];
       for (let i = 0; i < points.length - 1; i++) {
         const p1 = points[i];
@@ -1103,10 +1108,8 @@
             </button>
           </div>
 
-          <!-- Interactive Map Canvas -->
           <div id="dayLeafletMap" style="height: ${isMapExpanded ? '380px' : '240px'}; width: 100%;" class="bg-sand"></div>
 
-          <!-- Quick Pin Selector Pills -->
           <div class="px-3 pt-2.5 pb-1.5 flex overflow-x-auto no-scrollbar gap-1.5 border-t border-hairline/70">
             ${points.map((pt, i) => `
               <button onclick="focusMapPin(${i})" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-washi hover:bg-sand border border-hairline text-ink transition-colors">
@@ -1116,7 +1119,6 @@
             `).join('')}
           </div>
 
-          <!-- Point-to-Point Distance Breakdown -->
           <div class="px-4 py-2.5 bg-washi/60 border-t border-hairline/70 space-y-1.5">
             <p class="text-[11px] font-bold text-muted">📏 點對點大約距離與移動時間（點擊站點可定位）：</p>
             <div class="space-y-1 max-h-36 overflow-y-auto pr-1">
@@ -1200,7 +1202,7 @@
 
     function loadState() {
       try {
-        const savedList = localStorage.getItem('tokyo_guide_2026_checklist_v6');
+        const savedList = localStorage.getItem('tokyo_guide_2026_checklist_v7');
         checklist = savedList ? JSON.parse(savedList) : JSON.parse(JSON.stringify(INITIAL_CHECKLIST));
         const savedCarryOn = localStorage.getItem('tokyo_guide_2026_carryon_v1');
         carryOnList = savedCarryOn ? JSON.parse(savedCarryOn) : JSON.parse(JSON.stringify(INITIAL_CARRYON));
@@ -1219,7 +1221,7 @@
 
     function saveChecklist() {
       try {
-        localStorage.setItem('tokyo_guide_2026_checklist_v6', JSON.stringify(checklist));
+        localStorage.setItem('tokyo_guide_2026_checklist_v7', JSON.stringify(checklist));
       } catch (e) {}
     }
 
@@ -1428,7 +1430,6 @@
     function renderBoardingPass(flight) {
       return `
         <section class="bg-cardbg rounded-2xl border border-hairline shadow-sm overflow-hidden">
-          <!-- Ticket Top Strip -->
           <div class="bg-ink text-washi px-4 py-2.5 flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="text-persimmon text-xs">✈</span>
@@ -1443,7 +1444,6 @@
               <span>${flight.date}</span>
             </div>
 
-            <!-- Route Times -->
             <div class="flex items-center justify-between gap-2">
               <div>
                 <p class="font-serif text-2xl font-bold text-ink leading-none">${flight.depTime}</p>
@@ -1469,7 +1469,6 @@
               </div>
             </div>
 
-            <!-- Ticket Perforation Divider -->
             <div class="ticket-divider my-3.5"></div>
 
             <div class="flex items-center justify-between text-[11px] text-muted">
@@ -1629,7 +1628,6 @@
 
       return `
         <div class="space-y-3.5 fade-in">
-          <!-- Page Header -->
           <div class="bg-cardbg rounded-2xl p-4 border border-hairline shadow-sm">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold tracking-wider text-persimmon">${data.dayNum}｜${data.date}</span>
@@ -1643,10 +1641,8 @@
             <p class="text-xs text-muted mt-2 leading-relaxed">${data.subtitle}</p>
           </div>
 
-          <!-- Interactive Route Map & Distances -->
           ${renderDayMapSection(dayKey)}
 
-          <!-- Day 2 Dedicated JR Train Route Diagram (Ueno -> Totsuka/Ofuna -> Kamakura) -->
           ${dayKey === 'day2' ? `
             <section class="bg-cardbg rounded-2xl p-4 border-2 border-ink/15 shadow-sm space-y-3">
               <div class="flex items-center justify-between gap-2">
@@ -1659,14 +1655,11 @@
                 </span>
               </div>
 
-              <!-- Direct Train Shortcut Tip -->
               <div class="p-2.5 rounded-xl bg-celadon/10 border border-celadon/30 text-xs text-ink leading-relaxed">
                 <strong class="text-celadon">💡 免轉車秘訣：</strong>在上野站 <strong>7／8 號月台</strong> 若看到目的地寫 <span class="px-1.5 py-0.5 rounded bg-ink text-washi font-bold text-[11px]">逗子</span> 或 <span class="px-1.5 py-0.5 rounded bg-ink text-washi font-bold text-[11px]">久里濱</span> 的班次，會自動直通橫須賀線，<strong>一路坐到底免下車</strong>！若搭往「小田原／熱海／平塚」班次，請按下方於<strong>戶塚或大船</strong>轉車：
               </div>
 
-              <!-- Visual Vertical Metro-Style Route Map -->
               <div class="bg-washi rounded-2xl p-3.5 border border-hairline">
-                <!-- Station 1: Ueno -->
                 <div class="flex items-stretch gap-3">
                   <div class="flex flex-col items-center w-6 shrink-0">
                     <div class="w-5 h-5 rounded-full bg-ink text-washi text-[10px] font-bold flex items-center justify-center ring-4 ring-orange-500/20">起</div>
@@ -1681,7 +1674,6 @@
                   </div>
                 </div>
 
-                <!-- Intermediate Major Stops -->
                 <div class="flex items-stretch gap-3">
                   <div class="flex flex-col items-center w-6 shrink-0">
                     <div class="w-2.5 h-2.5 rounded-full bg-emerald-600 border-2 border-white shadow-sm mt-1"></div>
@@ -1694,7 +1686,6 @@
                   </div>
                 </div>
 
-                <!-- Transfer Hub: Totsuka / Ofuna -->
                 <div class="flex items-stretch gap-3">
                   <div class="flex flex-col items-center w-6 shrink-0">
                     <div class="w-5 h-5 rounded-full bg-persimmon text-white text-[10px] font-bold flex items-center justify-center ring-4 ring-persimmon/20">轉</div>
@@ -1712,7 +1703,6 @@
                   </div>
                 </div>
 
-                <!-- Intermediate Stop: Kita-Kamakura -->
                 <div class="flex items-stretch gap-3">
                   <div class="flex flex-col items-center w-6 shrink-0">
                     <div class="w-2.5 h-2.5 rounded-full bg-blue-600 border-2 border-white shadow-sm mt-1"></div>
@@ -1723,7 +1713,6 @@
                   </div>
                 </div>
 
-                <!-- Destination: Kamakura -->
                 <div class="flex items-start gap-3">
                   <div class="flex flex-col items-center w-6 shrink-0">
                     <div class="w-5 h-5 rounded-full bg-celadon text-white text-[10px] font-bold flex items-center justify-center ring-4 ring-celadon/25">終</div>
@@ -1740,7 +1729,6 @@
             </section>
           ` : ''}
 
-          <!-- Day 3 Dedicated Return Route Diagram (Option B: Kamakura Prince Hotel -> Kamakura -> Totsuka -> Ueno) -->
           ${dayKey === 'day3' ? `
             <section class="bg-cardbg rounded-2xl p-4 border-2 border-ink/15 shadow-sm space-y-3">
               <div class="flex items-center justify-between gap-2">
@@ -1754,7 +1742,6 @@
               </div>
 
               <div class="bg-washi rounded-2xl p-3.5 border border-hairline">
-                <!-- Step 1: Hotel to Shichirigahama -->
                 <div class="flex items-stretch gap-3">
                   <div class="flex flex-col items-center w-6 shrink-0">
                     <div class="w-5 h-5 rounded-full bg-celadon text-white text-[10px] font-bold flex items-center justify-center ring-4 ring-celadon/20">起</div>
@@ -1769,7 +1756,6 @@
                   </div>
                 </div>
 
-                <!-- Step 2: Enoden to Kamakura -->
                 <div class="flex items-stretch gap-3">
                   <div class="flex flex-col items-center w-6 shrink-0">
                     <div class="w-2.5 h-2.5 rounded-full bg-emerald-600 border-2 border-white shadow-sm mt-1"></div>
@@ -1781,7 +1767,6 @@
                   </div>
                 </div>
 
-                <!-- Step 3: Kamakura Transfer -->
                 <div class="flex items-stretch gap-3">
                   <div class="flex flex-col items-center w-6 shrink-0">
                     <div class="w-5 h-5 rounded-full bg-persimmon text-white text-[10px] font-bold flex items-center justify-center ring-4 ring-persimmon/20">轉</div>
@@ -1794,7 +1779,6 @@
                   </div>
                 </div>
 
-                <!-- Step 4: Totsuka Same-Platform Transfer -->
                 <div class="flex items-stretch gap-3">
                   <div class="flex flex-col items-center w-6 shrink-0">
                     <div class="w-5 h-5 rounded-full bg-persimmon text-white text-[10px] font-bold flex items-center justify-center ring-4 ring-persimmon/20">轉</div>
@@ -1810,7 +1794,6 @@
                   </div>
                 </div>
 
-                <!-- Step 5: Ueno -->
                 <div class="flex items-start gap-3">
                   <div class="flex flex-col items-center w-6 shrink-0">
                     <div class="w-5 h-5 rounded-full bg-ink text-washi text-[10px] font-bold flex items-center justify-center ring-4 ring-ink/15">終</div>
@@ -1824,7 +1807,6 @@
             </section>
           ` : ''}
 
-          <!-- Day 1 Order: Outbound Flight -> Airport Transit -> Hotel Check-in -> Evening Oden -->
           ${dayKey === 'day1' ? `
             ${renderBoardingPass(data.flight)}
             ${renderTransitCard(data.transitCard)}
@@ -1837,7 +1819,6 @@
             </div>
           ` : ''}
 
-          <!-- Day 5 Order: Hotel Check-out -> Morning Airport Transit -> Return Flight -> Fragile Packing Tip -->
           ${dayKey === 'day5' ? `
             ${renderHotelCard(data.hotelCard)}
             ${renderTransitCard(data.transitCard)}
@@ -1847,7 +1828,7 @@
               <p class="text-xs text-ink/85 leading-relaxed">${data.packingTip.note}</p>
             </section>
           ` : ''}
-          <!-- Day 2, 3, 4 Hotel Check-in/Check-out Card (if any) + Filter Chips + Venue Cards -->
+
           ${(dayKey === 'day2' || dayKey === 'day3' || dayKey === 'day4') ? `
             ${data.hotelCard ? renderHotelCard(data.hotelCard) : ''}
             ${filters ? `
@@ -1905,7 +1886,6 @@
       const todoItems = checklist.filter(i => i.group === 'todo');
       const packingItems = checklist.filter(i => i.group === 'packing');
 
-      // Calculate totals for manual expense log
       let expTotalHkd = 0;
       let expTotalJpyEq = 0;
       let expTotalPerPerson5 = 0;
@@ -1940,7 +1920,6 @@
 
       return `
         <div class="space-y-3.5 fade-in">
-          <!-- Pre-paid & Confirmed Bookings Breakdown (5 Pax Total & Per Person) -->
           <section class="bg-cardbg rounded-2xl p-4 border-2 border-celadon/40 shadow-sm space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div>
@@ -1989,7 +1968,7 @@
               <div class="py-2.5 flex justify-between items-start gap-2">
                 <div>
                   <p class="font-semibold text-ink">4. Sushi Yoshikawa Ebisu</p>
-                  <p class="text-[11px] text-muted mt-0.5">Total: HK$3,208（Day 4 惠比壽晚餐）</p>
+                  <p class="text-[11px] text-muted mt-0.5">Total: HK$3,208（Day 4 惠比壽 Omakase 晚餐）</p>
                 </div>
                 <div class="text-right shrink-0">
                   <p class="font-bold text-celadon">HK$642 / person</p>
@@ -2036,7 +2015,6 @@
             </div>
           </section>
 
-          <!-- Manual Dining & On-Site Expense Tracker -->
           <section class="bg-cardbg rounded-2xl p-4 border-2 border-persimmon/45 shadow-sm space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div>
@@ -2055,7 +2033,6 @@
               </div>
             </div>
 
-            <!-- Add Expense Form -->
             <form onsubmit="addExpenseEntry(event)" class="bg-washi p-3 rounded-xl border border-hairline space-y-2">
               <div class="flex gap-1.5">
                 <select id="expDayInput" class="px-2.5 py-2 rounded-xl border border-hairline bg-cardbg text-xs font-semibold text-ink focus:outline-none focus:border-persimmon">
@@ -2098,7 +2075,6 @@
               </div>
             </form>
 
-            <!-- Logged Expenses List -->
             ${expenseLog.length === 0 ? `
               <div class="text-center py-4 px-3 rounded-xl bg-sand/50 border border-dashed border-hairline text-xs text-muted">
                 尚未有手動記帳記錄，吃完飯輸入餐點名稱與金額即可自動換算港幣與每人分攤！
@@ -2130,7 +2106,6 @@
                 }).join('')}
               </div>
 
-              <!-- Expense Totals Bar -->
               <div class="bg-sand/80 p-3 rounded-xl border border-hairline space-y-1 text-xs">
                 <div class="flex justify-between items-center">
                   <span class="font-semibold text-muted">手動記帳累計總額（共 ${expenseLog.length} 筆）</span>
@@ -2144,7 +2119,6 @@
             `}
           </section>
 
-          <!-- Interactive JPY <-> HKD Currency Converter -->
           <section class="bg-cardbg rounded-2xl p-4 border border-hairline shadow-sm space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div>
@@ -2202,7 +2176,6 @@
             </div>
           </section>
 
-          <!-- 5-Day Remaining On-Site Per-Person Budget Table -->
           <section class="bg-cardbg rounded-2xl p-4 border border-hairline shadow-sm space-y-3">
             <div>
               <span class="text-[10px] font-bold tracking-wider text-celadon uppercase">ON-SITE PER PERSON ESTIMATE</span>
@@ -2226,7 +2199,7 @@
               <div class="py-2.5 flex justify-between items-start gap-2">
                 <div>
                   <p class="font-semibold text-ink">其餘現場餐飲、咖啡同掃街（未計壽司吉川）</p>
-                  <p class="text-[11px] text-muted mt-0.5">關東煮 + Woof Curry + 江之島爐端燒 + 豬排山家 + 大野和牛丼 + 淺草壽喜燒 + 銀座咖啡＆花山烏冬</p>
+                  <p class="text-[11px] text-muted mt-0.5">關東煮 + Woof Curry + 江之島爐端燒 + 豬排山家 + 大野和牛丼 + 咖啡＆小食</p>
                 </div>
                 <span class="font-bold text-ink shrink-0">HK$1,350 – 1,900</span>
               </div>
@@ -2237,7 +2210,6 @@
             </div>
           </section>
 
-          <!-- Interactive Checklist -->
           <section class="bg-cardbg rounded-2xl p-4 border border-hairline shadow-sm space-y-4">
             <div class="flex items-center justify-between">
               <div>
@@ -2303,7 +2275,6 @@
 
       return `
         <div class="space-y-3.5 fade-in">
-          <!-- Page Header & Packing Progress -->
           <section class="bg-cardbg rounded-2xl p-4 border border-hairline shadow-sm space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div>
@@ -2314,7 +2285,6 @@
               <button onclick="resetCarryOn()" class="shrink-0 text-[11px] text-muted underline hover:text-ink">Reset</button>
             </div>
 
-            <!-- Progress Bar -->
             <div class="space-y-1">
               <div class="flex justify-between text-xs font-semibold">
                 <span class="text-ink">打包完成進度</span>
@@ -2325,7 +2295,6 @@
               </div>
             </div>
 
-            <!-- Quick Add Custom Item Form -->
             <form onsubmit="addCarryOnItem(event)" class="pt-1 flex gap-1.5">
               <select id="newCarryOnGroup" class="px-2.5 py-2 rounded-xl border border-hairline bg-washi text-xs font-semibold text-ink focus:outline-none focus:border-persimmon">
                 <option value="must">Must Have</option>
@@ -2344,7 +2313,6 @@
             </form>
           </section>
 
-          <!-- 1. Must Have -->
           ${renderCarrySection(
             '1. Must Have（隨身必帶）',
             '證件、SIM 卡、現金、充電寶（必須手提上機）',
@@ -2354,7 +2322,6 @@
             mustItems
           )}
 
-          <!-- 2. Cloth -->
           ${renderCarrySection(
             '2. Cloth（冬日衣物穿搭）',
             '12月東京市區與鎌倉海岸防風保暖配置',
@@ -2364,7 +2331,6 @@
             clothItems
           )}
 
-          <!-- 3. Optional -->
           ${renderCarrySection(
             '3. Optional（選帶與陶瓷打包）',
             '防撞氣泡紙（陶瓷手提上機）、保濕與旅遊小物',
