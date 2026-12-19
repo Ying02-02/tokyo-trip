@@ -716,8 +716,8 @@
         dayNum: 'DAY 4',
         date: '2026年12月19日（週六）',
         title: '淺草羽子板市・上野咖啡豆＆鞋店・初台藝廊・惠比壽點燈與預約 Omakase',
-        subtitle: '已移除所有銀座與澀谷店鋪。上午體驗淺草寺歲末羽子板市，下午集中在上野採買自家烘焙咖啡豆與試穿鞋款，隨後前往初台 Tokyo Opera City Art Gallery 與惠比壽花園廣場聖誕點燈，晚間享用已預約 20:30 的「Sushi Yoshikawa Ebisu」Omakase。',
-        routeBanner: '淺草 ➔ 上野（咖啡豆與鞋店）➔ 初台（Tokyo Opera City 3F）➔ JR 山手線赴惠比壽（點燈＋20:30 Omakase）',
+        subtitle: '晚間由上野站直赴惠比壽享用已預約 20:30 的「Sushi Yoshikawa Ebisu」Omakase，建議 19:35–19:40 前出發，餐後再散步至惠比壽花園廣場欣賞冬季點燈（開至 23:00）。',
+        routeBanner: '上野站（19:35–19:40 出發）➔ JR 山手線往東京・品川方向（約 31 分直達）➔ 惠比壽站東口步行 3 分（20:30 Omakase）➔ 花園廣場點燈',
         items: [
           {
             name: '淺草寺「羽子板市」歲末開運市集',
@@ -1802,6 +1802,47 @@
                     <span class="font-serif text-sm font-bold text-ink">JR 上野站（Ueno）</span>
                     <p class="text-[11px] text-ink/85 mt-0.5">步行約 10–12 分鐘回<strong>上野御徒町曼迪高級酒店</strong>寄存行李（或轉 🟢 山手線 1 站至御徒町站再步行 5 分鐘）。</p>
                   </div>
+                </div>
+              </div>
+            </section>
+          ` : ''}
+
+          ${dayKey === 'day4' ? `
+            <section class="bg-cardbg rounded-2xl p-4 border-2 border-persimmon/40 shadow-sm space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-bold tracking-wider text-persimmon uppercase">EVENING TRAIN ROUTE · OMAKASE</span>
+                  <h3 class="font-serif text-base font-bold text-ink">🚃 上野站 ➔ 惠比壽站 晚間出發路線</h3>
+                </div>
+                <span class="shrink-0 px-2.5 py-1 rounded-full bg-persimmon text-white text-[11px] font-bold">
+                  19:35–19:40 出發
+                </span>
+              </div>
+
+              <div class="bg-washi rounded-2xl p-3.5 border border-hairline space-y-2.5 text-xs">
+                <div class="p-2.5 rounded-xl bg-cardbg border border-celadon/35 space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <p class="font-bold text-celadon">⭐ 推薦方案 A：JR 山手線直達（免轉車）</p>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-celadon/10 text-celadon">約 31 分</span>
+                  </div>
+                  <p class="text-ink/85 leading-relaxed">
+                    從 <strong>JR 上野站</strong> 搭乘 <strong>🟢 山手線（內回・往東京／品川方向）</strong> 直達 <strong>惠比壽站</strong>（比繞新宿那邊快約 8–10 分鐘）。
+                  </p>
+                </div>
+
+                <div class="p-2.5 rounded-xl bg-cardbg border border-hairline space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <p class="font-bold text-ink">🔄 備選方案 B：銀座線 轉 JR 山手線</p>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sand text-muted">約 40 分</span>
+                  </div>
+                  <p class="text-muted leading-relaxed">
+                    <strong>上野站</strong> 搭 <strong>銀座線（往澀谷方向）</strong> 至終點澀谷站（約 33 分）➔ 轉 <strong>JR 山手線 1 站</strong> 至惠比壽站（約 2 分）。
+                  </p>
+                </div>
+
+                <div class="p-2.5 rounded-xl bg-persimmon/10 border border-persimmon/30 text-[11px] text-ink leading-relaxed">
+                  <strong>20:20</strong> 抵達 JR 惠比壽站 <strong>東口</strong> 步行約 <strong>3 分鐘</strong> ➔ <strong>20:30 Sushi Yoshikawa Ebisu</strong>（渋谷区恵比寿1-6-3 1F）<br/>
+                  <strong>22:00 – 22:30</strong> 餐後散步至 <strong>惠比壽花園廣場冬季點燈</strong>（營業至 23:00）。
                 </div>
               </div>
             </section>
