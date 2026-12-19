@@ -189,7 +189,7 @@
     const DAY_FILTERS = {
       day2: ['全部', '陶藝與工藝', '服飾與手作袋', '美食', '景點與點燈'],
       day3: ['全部', '美術館', '陶瓷與老街', '皮靴與選物', '咖啡與美食'],
-      day4: ['全部', '展覽與點燈', '精品咖啡', '預約與美食']
+      day4: ['全部', '展覽與點燈', '精品咖啡', '靴子與購物', '預約與美食']
     };
 
     // Itinerary Data Store (Opening hours focused, fixed times only for flights & confirmed restaurant bookings)
@@ -605,8 +605,23 @@
             lat: 35.7095,
             lng: 139.7751,
             website: 'http://footmonkey.jp/',
-            price: '皮靴約 ¥25,000–¥60,000 / HK$1,250–HK$3,000',
+            price: '皮靴約 ¥25,000–¥60,000 / HK$1,250–HK$3,000（偶有 ¥18,000–¥25,000 折扣款）',
             note: '就在上野御徒町與豬排山家步行 2 分鐘內！集中展售 Red Wing、Wheel Robe、Wolverine、Jalan Sriwijaya 等與 Thursday Boot 風格與價位相近的經典固特異縫製皮靴，尺碼齊全適合現場試穿。'
+          },
+          {
+            name: 'ABC-MART 本店／上野店（預算約 ¥22,000 皮靴推薦）',
+            jpName: 'ABC-MART 本店 上野',
+            category: '皮靴與選物',
+            hours: '營業時間 11:00 – 20:00（全日營業）',
+            isFixed: false,
+            badge: 'HARUTA／Dr. Martens 12月減價款／HAWKINS・可享 10% 免稅',
+            address: '東京都台東区上野4-7-1（阿美橫丁／距 Foot Monkey 步行 2 分鐘）',
+            mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ8ZQLvZ-OGGAR1dttS3IpVC0?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
+            lat: 35.7091,
+            lng: 139.7746,
+            website: 'http://map.abc-mart.net/site/detail/id/23',
+            price: 'HAWKINS 約 ¥13,200–¥14,300｜HARUTA 約 ¥17,600–¥22,000｜馬丁靴折扣約 ¥19,800–¥25,000',
+            note: '想找約 ¥22,000（HK$1,100）預算、接近 Thursday Boot 風格的日常皮靴首推順逛阿美橫丁 ABC-MART：① HARUTA 日本製切爾西靴／郵差鞋（輕身好走）；② Dr. Martens 冬季減價款；③ HAWKINS 圓頭／工裝短靴。記得攜帶 Passport 護照，未稅滿 ¥5,000 即享免稅 10%（原價 ¥24,000 免稅後約 ¥21,800）。'
           },
           {
             name: '東京國立博物館',
@@ -714,8 +729,8 @@
       day4: {
         dayNum: 'DAY 4',
         date: '2026年12月19日（週六）',
-        title: '淺草羽子板市・壽喜燒・銀座咖啡與烏冬・初台雙展・惠比壽點燈與壽司',
-        subtitle: '上午體驗淺草寺歲末羽子板市並準時享用已預訂的壽喜燒，午後轉往銀座朝聖盆栽咖啡、淺焙手沖與花山烏冬，接續初台新媒體雙展與惠比壽聖誕點燈、江戶前壽司饗宴。',
+        title: '淺草羽子板市・銀座咖啡＆和牛壽喜燒・花山烏冬・初台藝廊・惠比壽點燈與壽司',
+        subtitle: '上午體驗淺草寺歲末羽子板市，隨後前往銀座朝聖盆栽咖啡、淺焙手沖、和牛壽喜燒「極〜GOKU〜 Ginza 1st」與花山烏冬，接續初台 Tokyo Opera City Art Gallery 與惠比壽聖誕點燈、江戶前壽司饗宴（原 NTT ICC 已取消）。',
         routeBanner: '淺草 ➔ 銀座線/淺草線赴銀座 ➔ 丸之內線轉京王新線赴初台 ➔ JR 山手線赴惠比壽',
         items: [
           {
@@ -731,20 +746,6 @@
             website: 'https://www.senso-ji.jp/',
             price: '免費入場｜小吃約 ¥1,300 / HK$66',
             note: '把握 12/19 最後一天江戶歲末開運市集，觀賞歌舞伎立體羽子板與拍手祈福儀式；順吃花月堂菠蘿麵包、淺草メンチ炸肉餅與壽々喜園濃抹茶冰。'
-          },
-          {
-            name: 'MO-MO-PARADISE 淺草雷門店',
-            jpName: 'モーモーパラダイス 浅草雷門店',
-            category: '預約與美食',
-            hours: '【已預約 11:30】營業時間 11:30 – 22:30',
-            isFixed: true,
-            badge: '已確認預約 11:30（5位成人）',
-            address: '東京都台東区雷門2-16-9 Hulic & New 雷門 4F',
-            lat: 35.7107,
-            lng: 139.7964,
-            website: 'https://mo-mo-paradise.com/pages/shop-list/asakusa',
-            price: '約 ¥3,500–¥4,800 / HK$175–HK$240',
-            note: '位於雷門正對面，任食嚴選國產牛／和牛壽喜燒、時蔬與烏龍麵，5 人同桌舒適寬敞，準時入座免排隊。'
           },
           {
             name: 'BONGENCOFFEE Tokyo Ginza',
@@ -775,6 +776,21 @@
             note: '距東銀座站與花山烏冬步行僅數分鐘，吧台陳列數十款稀有莊園豆供逐一聞香挑選，咖啡師一對一解說花果風味。'
           },
           {
+            name: 'WAGYU SUKIYAKI 極〜GOKU〜 Ginza 1st',
+            jpName: 'WAGYU SUKIYAKI 極〜GOKU〜 Ginza 1st',
+            category: '預約與美食',
+            hours: '營業時間 10:00 – 22:00（週六全日營業）',
+            isFixed: false,
+            badge: '銀座和牛壽喜燒首選・Google 4.9 分（替代已取消的淺草 Mo-Mo-Paradise）',
+            address: '東京都中央区銀座8-2-14 1F',
+            mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJWS0HSLWLGGARXHJ_ciZp4Vs?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
+            lat: 35.6708,
+            lng: 139.7595,
+            website: 'https://www.google.com/search?tbm=isch&q=WAGYU+SUKIYAKI+%E6%A5%B5+GOKU+Ginza+1st',
+            price: '視套餐而定（建議提前預約 5 位）',
+            note: '超高評價銀座黑毛和牛壽喜燒專門店，主打高品質和牛與專人桌邊服務。已取代原已取消的淺草 Mo-Mo-Paradise 11:30 預約。'
+          },
+          {
             name: '五代目花山烏冬 銀座店',
             jpName: '五代目 花山うどん 銀座店',
             category: '預約與美食',
@@ -789,34 +805,61 @@
             note: '品嚐寬度達 5 公分的招牌超寬扁冷／熱烏冬，滑溜彈牙。建議單點烏冬保留胃口迎接晚上壽司大餐。'
           },
           {
-            name: 'NTT InterCommunication Center [ICC]（4F）',
-            jpName: 'NTTインターコミュニケーション・センター [ICC]',
-            category: '展覽與點燈',
-            hours: '【已預約 11:00 入場】開館時間 11:00 – 18:00（17:30 最後入場）',
-            isFixed: true,
-            isBookedExhibition: true,
-            badge: '已確認預約 12/19 11:00 入場・18:00 閉館務必先看',
-            address: '東京都新宿区西新宿3-20-2 Tokyo Opera City Tower 4F',
-            lat: 35.6831,
-            lng: 139.6869,
-            website: 'https://www.ntticc.or.jp/',
-            price: '約 ¥800 / HK$40（學生票已預購 HK$29.2）',
-            note: '銀座搭丸之內線轉京王新線直達初台站（約 25 分）。因 4F 新媒體藝術館 18:00 閉館，抵達初台後務必先上 4F 參觀。（⚠️ 提醒：因同日 11:30 已預約淺草 Mo-Mo-Paradise，請確認本場次門票是否支援當日開館時段內彈性入場。）'
-          },
-          {
             name: 'Tokyo Opera City Art Gallery（3F）',
             jpName: '東京オペラシティ アートギャラリー',
             category: '展覽與點燈',
             hours: '開館時間 11:00 – 19:00（18:30 最後入場）',
             isFixed: false,
             isBookedExhibition: true,
-            badge: '已預購門票・逛完 4F ICC 後下樓接續參觀',
+            badge: '已預購門票・18:30 最後入場（原 NTT ICC 已取消）',
             address: '東京都新宿区西新宿3-20-2 Tokyo Opera City Tower 3F',
             lat: 35.6831,
             lng: 139.6869,
             website: 'https://www.operacity.jp/ag/',
             price: '已預付：成人 HK$87.5（4位）/ 學生 HK$53.5（1位）',
-            note: '與 NTT ICC 位於同一棟大樓的 3 樓，營業至 19:00，參觀完 4F 新媒體展後直接下樓欣賞當代空間與視覺藝術特展。'
+            note: '銀座搭丸之內線轉京王新線直達初台站（約 25 分）。因原訂 4F NTT ICC 已取消，現在時間更充裕，只需專心欣賞 3F 的當代空間與視覺藝術特展（開館至 19:00）。'
+          },
+          {
+            name: 'Diana Ginza（ダイアナ 銀座本店・2way 靴首選）',
+            jpName: 'ダイアナ 銀座本店',
+            category: '靴子與購物',
+            hours: '營業時間 11:00 – 20:00（週六正常營業）',
+            isFixed: false,
+            badge: '預算 ~HK$1,000 首推・可享 10% 免稅',
+            address: '東京都中央区銀座6-9-6',
+            lat: 35.6701,
+            lng: 139.7634,
+            website: 'https://www.dianashoes.com/',
+            price: '冬季折扣 / artemis by DIANA 約 ¥12,650–¥22,000（HK$630–HK$1,100）',
+            note: '位於銀座 6 丁目，主打修腳型的日系 2way 兩穿短靴與切爾西靴。隔壁即為高質感真皮老店 Ginza Kanematsu（銀座かねまつ，約 ¥35,000–¥48,000），可一併試穿比較。結帳記得帶護照享免稅。'
+          },
+          {
+            name: 'ABC-MART GRAND STAGE Ginza ＆ 銀座ワシントン',
+            jpName: 'ABC-MART GRAND STAGE 銀座店',
+            category: '靴子與購物',
+            hours: 'ABC-MART 11:00–20:30 ｜ Washington 11:00–20:00',
+            isFixed: false,
+            badge: '距 BONGENCOFFEE 最近・平價休閒至入門真皮靴',
+            address: '東京都中央区銀座2-3-7（Washington：銀座5-7-7 B1F）',
+            lat: 35.6738,
+            lng: 139.7654,
+            website: 'https://gs.abc-mart.net/',
+            price: 'ABC-MART 約 ¥8,000–¥18,000｜Washington 約 ¥19,800–¥33,000',
+            note: 'ABC-MART 位於銀座 2 丁目（近伊東屋與咖啡店），適合找平價 2way 雪靴與冬季短靴；若想看男女款真皮或晴雨兩用靴，可順逛銀座 5 丁目的 Washington（銀座ワシントン）。'
+          },
+          {
+            name: '澀谷順路補逛：SHIBUYA109 / ORiental TRaffic（選配）',
+            jpName: 'SHIBUYA109',
+            category: '靴子與購物',
+            hours: '多數商場營業至 21:00',
+            isFixed: false,
+            badge: '距惠比壽僅 1 個山手線站・平價潮流 2way 靴最多',
+            address: '東京都渋谷区道玄坂2-29-1',
+            lat: 35.6595,
+            lng: 139.6987,
+            website: 'https://www.shibuya109.jp/',
+            price: '約 ¥8,000–¥16,000 / HK$400–HK$800',
+            note: '若下午在銀座沒挑到合適款式，傍晚前往惠比壽吃 20:30 壽司吉川前，可先在澀谷下車補逛 SHIBUYA109、PARCO 或 ORiental TRaffic，年輕潮流款與厚底 2way 靴選擇最密集。'
           },
           {
             name: '惠比壽花園廣場 冬季點燈',
@@ -898,8 +941,8 @@
       { id: 'c_sky', group: 'confirmed', text: '【已預約】Day 1 (12/16) 京成 Skyliner 單程票（成田 T1 ➔ 京成上野｜5位成人）', done: true },
       { id: 'c0', group: 'confirmed', text: '【已預約】Day 2 (12/17) 鎌倉王子大酒店（2間海景房｜15:00 Check-in / 12/18 11:00 Check-out）', done: true },
       { id: 'c1', group: 'confirmed', text: '【已預約】Day 3 (12/18) 東京國立博物館「歌川廣重特展」門票', done: true },
-      { id: 'c2', group: 'confirmed', text: '【已預約】Day 4 (12/19) 11:30 Mo-Mo-Paradise 淺草雷門店（5位成人）', done: true },
-      { id: 'c3', group: 'confirmed', text: '【已預約】Day 4 (12/19) 11:00 初台 NTT ICC（11:00–18:00）＆ Opera City Art Gallery', done: true },
+      { id: 'c2', group: 'todo', text: '【待確認】Day 4 (12/19) 改去銀座 WAGYU SUKIYAKI 極〜GOKU〜 Ginza 1st（原淺草 Mo-Mo-Paradise 已取消）', done: false },
+      { id: 'c3', group: 'confirmed', text: '【已預約】Day 4 (12/19) Tokyo Opera City Art Gallery（3F｜11:00–19:00；原 NTT ICC 已取消）', done: true },
       { id: 'c4', group: 'confirmed', text: '【已預約】Day 4 (12/19) 20:30 Sushi Yoshikawa Ebisu 惠比壽（5位成人）', done: true },
       { id: 't2', group: 'todo', text: '預訂 Day 1 (12/16) 晚間 湯島 おでん こなから 本店（5位）', done: false },
       { id: 't5', group: 'todo', text: '預約 Day 5 (12/20) 06:00 上野酒店 ➔ 成田 T1 7人座機場送機專車', done: false },
@@ -1157,7 +1200,7 @@
 
     function loadState() {
       try {
-        const savedList = localStorage.getItem('tokyo_guide_2026_checklist_v5');
+        const savedList = localStorage.getItem('tokyo_guide_2026_checklist_v6');
         checklist = savedList ? JSON.parse(savedList) : JSON.parse(JSON.stringify(INITIAL_CHECKLIST));
         const savedCarryOn = localStorage.getItem('tokyo_guide_2026_carryon_v1');
         carryOnList = savedCarryOn ? JSON.parse(savedCarryOn) : JSON.parse(JSON.stringify(INITIAL_CARRYON));
@@ -1176,7 +1219,7 @@
 
     function saveChecklist() {
       try {
-        localStorage.setItem('tokyo_guide_2026_checklist_v5', JSON.stringify(checklist));
+        localStorage.setItem('tokyo_guide_2026_checklist_v6', JSON.stringify(checklist));
       } catch (e) {}
     }
 
@@ -1904,7 +1947,7 @@
                 <span class="text-[10px] font-bold tracking-wider text-celadon uppercase">PRE-PAID &amp; BOOKED SUMMARY</span>
                 <h2 class="font-serif text-base font-bold text-ink">已預付／已訂項目明細（Total ＆ Per Person）</h2>
               </div>
-              <button onclick="copyText('【東京Trip 已訂項目夾錢明細（HKD）】\\n1. 鎌倉王子大酒店：Total $2,689｜$538 / 人\\n2. 京成 Skyliner：Total $540.4｜$109 / 人\\n3. Tokyo Opera City Art Gallery：Total $403.5｜成人 $87.5（4位）/ 學生 $53.5（1位）\\n4. Sushi Yoshikawa Ebisu：Total $3,208｜$642 / 人\\n5. 初台雙展（NTT ICC ＆ Opera City）：學生 $29.2（1位）\\n6. 東京国立博物館：Total $219｜$43 / 人\\n------------------\\n6項總計：HK$7,089.1\\n每位成人小計：HK$1,419.5\\n學生小計：HK$1,414.7')" class="shrink-0 px-2.5 py-1 rounded-lg bg-celadon text-white text-[11px] font-semibold hover:bg-celadon/90 transition-colors">
+              <button onclick="copyText('【東京Trip 已訂項目夾錢明細（HKD）】\\n1. 鎌倉王子大酒店：Total $2,689｜$538 / 人\\n2. 京成 Skyliner：Total $540.4｜$109 / 人\\n3. Tokyo Opera City Art Gallery：Total $403.5｜成人 $87.5（4位）/ 學生 $53.5（1位）\\n4. Sushi Yoshikawa Ebisu：Total $3,208｜$642 / 人\\n5. 初台學生票（原 NTT ICC 已取消）：學生 $29.2（1位）\\n6. 東京国立博物館：Total $219｜$43 / 人\\n------------------\\n6項總計：HK$7,089.1\\n每位成人小計：HK$1,419.5\\n學生小計：HK$1,414.7')" class="shrink-0 px-2.5 py-1 rounded-lg bg-celadon text-white text-[11px] font-semibold hover:bg-celadon/90 transition-colors">
                 複製對數明細
               </button>
             </div>
@@ -1956,8 +1999,8 @@
 
               <div class="py-2.5 flex justify-between items-start gap-2">
                 <div>
-                  <p class="font-semibold text-ink">5. 初台雙展：NTT ICC ＆ Opera City Art Gallery</p>
-                  <p class="text-[11px] text-muted mt-0.5">1 Student（學生票）</p>
+                  <p class="font-semibold text-ink">5. 初台學生票（原 NTT ICC 已取消）</p>
+                  <p class="text-[11px] text-muted mt-0.5">1 Student（學生票｜待確認退票/紀錄）</p>
                 </div>
                 <div class="text-right shrink-0">
                   <p class="font-bold text-celadon">Student HK$29.2</p>
